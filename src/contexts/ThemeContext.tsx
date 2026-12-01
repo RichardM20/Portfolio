@@ -1,46 +1,27 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import type { ThemeConfig } from "@/lib/types";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-interface ThemeContextType extends ThemeConfig {
-  toggleTheme: () => void
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
+const ThemeContext = createContext<{ isDark: boolean; toggleTheme: () => void } | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isDark, setIsDark] = useState(false)
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme")
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    setIsDark(savedTheme === "dark" || (!savedTheme && prefersDark))
-  }, [])
-
-  useEffect(() => {
-    localStorage.setItem("theme", isDark ? "dark" : "light")
-    document.documentElement.classList.toggle("dark", isDark)
-  }, [isDark])
-
-  const toggleTheme = () => setIsDark(!isDark)
+    document.documentElement.classList.toggle("dark", isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  }, [isDark]);
 
   return (
-    <ThemeContext.Provider
-      value={{
-        isDark,
-        toggleTheme,
-        primaryColor: "#3b82f6",
-        secondaryColor: "#a855f7",
-      }}
-    >
+    <ThemeContext.Provider value={{ isDark, toggleTheme: () => setIsDark(value => !value) }}>
       {children}
     </ThemeContext.Provider>
-  )
+  );
 }
 
 export function useTheme() {
-  const context = useContext(ThemeContext)
-  if (context === undefined) {
-    throw new Error("useTheme must be used within a ThemeProvider")
-  }
-  return context
+  const context = useContext(ThemeContext);
+  if (!context) throw new Error("useTheme requires ThemeProvider");
+  return context;
 }

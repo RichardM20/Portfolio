@@ -1,122 +1,39 @@
 export const translations = {
   es: {
+    nav: { projects: "Proyectos", about: "Sobre mí", contact: "Contacto", home: "Inicio", menu: "Menú", skip: "Saltar al contenido", light: "Usar tema claro", dark: "Usar tema oscuro" },
     hero: {
-      greeting: "Desarrollador",
-      firstRole: "Flutter",
-      secondRole: "FullStack",
-      description:
-        "Soy un desarrollador de software apasionado de Colombia, especializado en Flutter y con experiencia creciente en desarrollo fullstack. Me motiva crear soluciones innovadoras que generan un impacto real",
-      downloadCV: "Descargar CV",
-      yearsExp: "Años de Experiencia",
-      projectsCompleted: "Proyectos",
-      technologies: "Tecnologías",
+      role: "Desarrollador de software", focus: "Flutter y full stack",
+      description: "Construyo aplicaciones móviles con Flutter y productos web con React, desde la interfaz hasta la API.",
+      projects: "Ver proyectos", downloadCV: "Descargar CV", location: "Colombia",
     },
-
-    skills: {
-      title: "Stack de Tecnologías",
-      subtitle:
-        "Tecnologías y herramientas que domino para crear soluciones completas y escalables",
-      showMore: "Ver más",
-      showLess: "Ver menos",
-      more: "más",
-    },
-
     projects: {
-      title: "Proyectos",
-      subtitle:
-        "Una selección de mis proyectos más recientes que demuestran mis habilidades técnicas",
-      viewCode: "Ver Código",
-      viewDemo: "Ver Demo",
-      showMore: "Ver más proyectos",
-      showLess: "Ver menos",
-      more: "más",
-      showPersonal: "Ver personales",
-      showBusiness: "Ver profesionales",
-      personalProjects: "Personales",
-      businessProjects: "Empresariales",
-      errorLoading: "Error al cargar los datos",
-      loading:'Cargando'
+      title: "Proyectos", selected: "Selección", business: "Profesionales", personal: "Personales",
+      case: "Ver caso", demo: "Visitar sitio", code: "Ver código", close: "Cerrar caso",
+      details: "Mi contribución", tech: "Tecnologías", loading: "Cargando proyectos…",
+      retry: "Reintentar", error: "No se pudo cargar el catálogo.", empty: "Aún no hay proyectos en esta categoría.",
+      portal: "Portal de clientes", azaSummary: "Desarrollé módulos web y móviles en Flutter e integré sus interfaces con APIs REST en AWS Lambda.",
+      portalSummary: "Construí componentes reutilizables en React para el portal de Betterfly y cubrí sus flujos con pruebas en Jest.",
     },
-
-    about: {
-      title: "Sobre Mí",
-      subtitle: "Conoce más sobre mi trayectoria y experiencia profesional",
-      role: "Desarrollador Flutter - FullStack",
-      experience: "años de experiencia",
-      location: "Disponible",
-      description1:
-        "Soy un desarrollador apasionado, especializado en Flutter, cuya experiencia en desarrollo fullstack me permite adaptarme rápidamente a diversos desafíos tecnológicos. Mi enfoque está en crear aplicaciones móviles intuitivas y soluciones web escalables que resuelvan problemas reales con eficiencia y calidad",
-      description2:
-        "He trabajado en proyectos diversos, desde plataformas de comercio electrónico hasta soluciones de bienestar corporativo y gestión empresarial. Aplico buenas prácticas de desarrollo y me mantengo al día con tecnologías modernas.",
-      description3:
-        "Cuando no estoy programando, disfruto contribuir a proyectos open source, aprender nuevas tecnologías y compartir conocimientos con la comunidad de desarrolladores.",
-    },
-
-    footer: {
-      rights: "Todos los derechos reservados",
-      madeWith: "Desarrollado con",
-      and: "y",
-    },
+    about: { title: "Sobre mí", lead: "Trabajo entre el desarrollo móvil y la web.", bio: "Soy desarrollador de software en Colombia. He creado aplicaciones de comercio electrónico, portales de clientes y herramientas de gestión empresarial. Me interesan las interfaces reutilizables y las pruebas que permiten mantenerlas a medida que crecen.", experience: "años de experiencia", stack: "Herramientas de trabajo", mobile: "Móvil", web: "Web", backend: "Backend y datos", tools: "Diseño y entrega" },
+    contact: { title: "Hablemos.", lead: "¿Tienes una oportunidad en desarrollo móvil o web?", email: "Enviar correo", back: "Volver al inicio" },
   },
-
   en: {
+    nav: { projects: "Projects", about: "About", contact: "Contact", home: "Home", menu: "Menu", skip: "Skip to content", light: "Use light theme", dark: "Use dark theme" },
     hero: {
-      greeting: "Developer",
-      firstRole: "Flutter",
-      secondRole: "FullStack",
-      description:
-        "I am a passionate software developer from Colombia, specialized in Flutter and with growing experience in fullstack development. I am motivated to create innovative solutions that generate real impact.",
-      downloadCV: "Download CV",
-      yearsExp: "Years of Experience",
-      projectsCompleted: "Projects",
-      technologies: "Technologies",
+      role: "Software developer", focus: "Flutter & full stack",
+      description: "I build mobile apps with Flutter and web products with React, from the interface to the API.",
+      projects: "View projects", downloadCV: "Download CV", location: "Colombia",
     },
-
-    skills: {
-      title: "Technology Stack",
-      subtitle:
-        "Technologies and tools I master to create complete and scalable solutions",
-      showMore: "Show more",
-      showLess: "Show less",
-      more: "more",
-    },
-
     projects: {
-      title: "Projects",
-      subtitle:
-        "A selection of my most recent projects that demonstrate my technical skills",
-      viewCode: "View Code",
-      viewDemo: "View Demo",
-      showMore: "Show more projects",
-      showLess: "Show less",
-      more: "more",
-      showPersonal: "Show Personal",
-      showBusiness: "Show Business",
-      personalProjects: "Personal",
-      businessProjects: "Business",
-      errorLoading: "Loading data failed",
-      loading:'Loading',
+      title: "Projects", selected: "Selected", business: "Professional", personal: "Personal",
+      case: "View case", demo: "Visit site", code: "View code", close: "Close case",
+      details: "My contribution", tech: "Technologies", loading: "Loading projects…",
+      retry: "Try again", error: "The project catalog could not be loaded.", empty: "There are no projects in this category yet.",
+      portal: "Client portal", azaSummary: "I built web and mobile modules in Flutter and connected their interfaces to REST APIs running on AWS Lambda.",
+      portalSummary: "I built reusable React components for Betterfly’s client portal and tested its flows with Jest.",
     },
-
-    about: {
-      title: "About Me",
-      subtitle: "Learn more about my career and professional experience",
-      role: "Flutter - FullStack Developer",
-      experience: "years of experience",
-      location: "Available",
-      description1:
-        "I am a passionate developer specialized in Flutter, whose experience in fullstack development allows me to quickly adapt to various technological challenges. My focus is on creating intuitive mobile applications and scalable web solutions that solve real problems efficiently and with quality.",
-      description2:
-        "I have worked on diverse projects, from e-commerce platforms to corporate wellness solutions and business management. I apply best development practices and stay up to date with modern technologies.",
-      description3:
-        "When I'm not coding, I enjoy contributing to open source projects, learning new technologies, and sharing knowledge with the developer community.",
-    },
-
-    footer: {
-      rights: "All rights reserved",
-      madeWith: "Built with",
-      and: "and",
-    },
+    about: { title: "About me", lead: "I work across mobile and web development.", bio: "I’m a software developer based in Colombia. I’ve built e-commerce apps, client portals and business management tools. I enjoy building reusable interfaces and writing the tests that keep them dependable as they grow.", experience: "years of experience", stack: "Tools I work with", mobile: "Mobile", web: "Web", backend: "Backend & data", tools: "Design & delivery" },
+    contact: { title: "Let’s talk.", lead: "Have a mobile or web development opportunity?", email: "Send an email", back: "Back to top" },
   },
 };
 

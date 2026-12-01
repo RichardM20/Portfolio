@@ -1,0 +1,103 @@
+[
+  {
+    "id": "0",
+    "title": "SGS AZA",
+    "to": "Pepiln",
+    "date": "2025-07-22",
+    "tech": [
+      "NodeJS",
+      "JavaScript",
+      "Aws",
+      "Lambda",
+      "S3",
+      "Posgress",
+      "Flutter",
+      "CodeMagic"
+    ],
+    "description": {
+      "en": "Developed Flutter interfaces and modules for web and mobile, using Riverpod. Implemented and consumed REST APIs via AWS Lambda",
+      "es": "Desarrollé interfaces y módulos en Flutter para web y móvil, utilizando Riverpod, ademas Implementé y consumí APIs REST mediante AWS Lambda llegando a utilizar varias de sus herramientas."
+    },
+    "details": [
+      {
+        "en": "Development of complete user interfaces and functional modules in Flutter for web and mobile.",
+        "es": "Desarrollo de interfaces de usuario completas y módulos funcionales en Flutter para web y móvil."
+      },
+      {
+        "en": "Implementation of global state management using Riverpod for clean and scalable architecture.",
+        "es": "Implementación de manejo de estado global utilizando Riverpod para una arquitectura limpia y escalable."
+      },
+      {
+        "en": "Integration of REST APIs developed in AWS Lambda, optimizing communication between frontend and backend.",
+        "es": "Integración de APIs REST desarrolladas en AWS Lambda, optimizando la comunicación entre frontend y backend."
+      },
+      {
+        "en": "Design and programming of Lambda functions for data querying, processing, and delivery.",
+        "es": "Diseño y programación de funciones Lambda para la consulta, procesamiento y envío de datos."
+      },
+      {
+        "en": "Configuration and administration of AWS S3 for file management and storage.",
+        "es": "Configuración y administración de AWS S3 para el almacenamiento y gestión de archivos."
+      },
+      {
+        "en": "Management of PostgreSQL and Amazon Aurora databases, creating efficient queries and data structures.",
+        "es": "Gestión de bases de datos PostgreSQL y Amazon Aurora, creando consultas eficientes y estructuras de datos."
+      },
+      {
+        "en": "Participation in end-to-end development, ensuring seamless system integration and operation.",
+        "es": "Participación en el desarrollo end-to-end, asegurando la integración y funcionamiento fluido de los sistemas."
+      },
+      {
+        "en": "Collaboration on performance optimization and enhancement of the final user experience.",
+        "es": "Colaboración en la optimización del rendimiento y la mejora de la experiencia del usuario final."
+      }
+    ],
+    "demo": "https://sgsaza.aza.cl/",
+    "github": "",
+    "featured": true
+  },
+  {
+    "id": "1",
+    "title": "Clients portal",
+    "to": "Betterfly",
+    "date": "2024-09-01",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Jest",
+      "React Testing Library",
+      "Google Tag Manager",
+      "SASS",
+      "Context API"
+    ],
+    "description": {
+      "en": "Development of reusable views and components with React TSX based on Design System, implementing responsive interfaces and unit tests with Jest",
+      "es": "Desarrollo de componentes e interfaces reutilizables con React TSX basados en Design System, implementando interfaces responsivas y pruebas unitarias con Jest"
+    },
+    "details": [
+      {
+        "en": "Development of reusable components with React TSX based on the Design System.",
+        "es": "Desarrollo de componentes reutilizables con React TSX basados en el Design System."
+      },
+      {
+        "en": "Implementation of responsive interfaces adapted to multiple devices.",
+        "es": "Implementación de interfaces responsivas adaptadas a múltiples dispositivos."
+      },
+      {
+        "en": "Create and maintain unit tests with Jest and React Testing Library.",
+        "es": "Creación y mantenimiento de pruebas unitarias con Jest y React Testing Library."
+      },
+      {
+        "en": "Refactoring existing pages to improve performance and accessibility.",
+        "es": "Refactorización de páginas existentes para mejorar el rendimiento y la accesibilidad."
+      },
+      {
+        "en": "Integration of custom events using Google Tag Manager (GTM).",
+        "es": "Integración de eventos personalizados utilizando Google Tag Manager (GTM)."
+      }
+    ],
+    "demo": "https://betterfly.com/es-cl/portal-de-clientes/",
+    "github": "",
+    "featured": true
+  }
+]

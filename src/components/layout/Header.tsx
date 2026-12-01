@@ -1,53 +1,58 @@
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
-import { useProfile } from "@/hooks/useProfile";
-import { motion } from "framer-motion";
-import { Moon, Sun } from "lucide-react";
 import { LanguageSelector } from "./LanguageSelector";
 
 export function Header() {
+  const { copy } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
-  const { personalInfo, loading } = useProfile();
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menu.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
   return (
-    <motion.header
-      className="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-gray-900/80 border-b"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <motion.h1
-          className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-          whileHover={{ scale: 1.05 }}
-        >
-          {loading ? (
-            <Skeleton className="h-8 w-48" />
-          ) : (
-            personalInfo?.name || "Richard Morales"
-          )}
-        </motion.h1>
-
-        <div className="flex items-center gap-4">
+    <header ref={header} className="site-header" data-menu-open={open || undefined}>
+      <a href="#main" className="skip-link">{copy.nav.skip}</a>
+      <div className="wrap header-inner">
+        <a className="wordmark" href="#inicio" aria-label={copy.nav.home} onClick={() => setOpen(false)}>
+          rm<span>.</span><span id="portrait-dock" aria-hidden="true"/>
+        </a>
+        <nav id="main-nav" className="main-nav" data-open={open} aria-label={copy.nav.menu}>
+          <a href="#proyectos" onClick={() => setOpen(false)}>{copy.nav.projects}</a>
+          <a href="#perfil" onClick={() => setOpen(false)}>{copy.nav.about}</a>
+          <a href="#contacto" onClick={() => setOpen(false)}>{copy.nav.contact}</a>
+        </nav>
+        <div className="header-controls">
           <LanguageSelector />
-          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="rounded-full"
-              aria-label="Toggle theme"
-            >
-              {isDark ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </Button>
-          </motion.div>
+          <button className="icon-control" onClick={toggleTheme} aria-label={isDark ? copy.nav.light : copy.nav.dark}>
+            {isDark ? <Sun size={17}/> : <Moon size={17}/>}
+          </button>
+          <button ref={menu} className="icon-control mobile-toggle" aria-label={copy.nav.menu}
+            aria-controls="main-nav" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+            {open ? <X size={19}/> : <Menu size={19}/>}
+          </button>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

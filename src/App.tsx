@@ -1,48 +1,28 @@
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
-import { FloatingElements } from "./components/common/FloatingElements";
-import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
-import { ProgressBar } from "./components/layout/ProgressBar";
-import { AboutSection } from "./components/sections/AboutSection";
+import { Footer } from "./components/layout/Footer";
 import { HeroSection } from "./components/sections/hero/HeroSection";
 import { ProjectsSection } from "./components/sections/projects/ProjectsSection";
-import { SkillsSection } from "./components/sections/skills/SkillsSection";
+import { AboutSection } from "./components/sections/AboutSection";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { useProfile } from "./hooks/useProfile";
 
-function App() {
+function Portfolio() {
+  const { personalInfo, socialLinks, stats } = useProfile();
   return (
-    <ErrorBoundary>
-      <ThemeProvider>
-        <LanguageProvider>
-          <div className="min-h-screen transition-colors duration-300">
-            <FloatingElements />
-            <ProgressBar />
-            <Header />
-
-            <main>
-              <ErrorBoundary
-                fallback={
-                  <div className="py-20 text-center">
-                    <p className="text-red-600 dark:text-red-400">
-                      error al cargar una sección
-                    </p>
-                  </div>
-                }
-              >
-                <HeroSection />
-                <SkillsSection />
-                <ProjectsSection />
-                <AboutSection />
-              </ErrorBoundary>
-            </main>
-
-            <Footer />
-          </div>
-        </LanguageProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
+    <div id="inicio">
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <HeroSection profile={personalInfo} />
+        <ProjectsSection />
+        <AboutSection experience={personalInfo?.experience || stats?.experience} />
+      </main>
+      <Footer profile={personalInfo} links={socialLinks} />
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return <ErrorBoundary><ThemeProvider><LanguageProvider><Portfolio /></LanguageProvider></ThemeProvider></ErrorBoundary>;
+}

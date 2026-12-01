@@ -1,91 +1,27 @@
-import { Skeleton } from "@/components/ui/skeleton";
+import { ArrowUp, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useProfile } from "@/hooks/useProfile";
-import { motion } from "framer-motion";
-import { Github, Globe, Linkedin, Mail } from "lucide-react";
+import { contactEmail } from "@/lib/config/personal";
+import type { PersonalInfo, SocialLinks } from "@/lib/types";
 
-export function Footer() {
-  const { t } = useLanguage();
-  const { personalInfo, socialLinks, loading } = useProfile();
-
-  if (!personalInfo && !socialLinks && !loading) {
-    return null;
-  }
-
-  const socialIcons = [
-    {
-      href: socialLinks?.linkedin || "#",
-      icon: Linkedin,
-      color: "hover:text-blue-600",
-      label: "LinkedIn",
-    },
-    {
-      href: socialLinks?.github || "#",
-      icon: Github,
-      color: "hover:text-gray-900 dark:hover:text-white",
-      label: "GitHub",
-    },
-    {
-      href: `mailto:${personalInfo?.email || ""}`,
-      icon: Mail,
-      color: "hover:text-blue-600",
-      label: "Email",
-    },
-    {
-      href: socialLinks?.portfolio || "#",
-      icon: Globe,
-      color: "hover:text-green-600",
-      label: "Portfolio",
-    },
-  ];
-
+export function Footer({ profile, links }: { profile: PersonalInfo | null; links: SocialLinks | null }) {
+  const { copy } = useLanguage();
   return (
-    <footer className="py-12 border-t bg-white dark:bg-gray-900">
-      <div className="container mx-auto px-4">
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            © 2024{" "}
-            {loading ? (
-              <Skeleton className="inline-block h-4 w-32" />
-            ) : (
-              personalInfo?.name || "richard morales"
-            )}
-            . {t("footer.rights")}
-          </p>
-          <p className="text-sm text-gray-500 dark:text-gray-500 mb-6">
-            {t("footer.madeWith")} React, TS + Vite
-          </p>
-
-          <div className="flex justify-center gap-6">
-            {loading ? (
-              <>
-                <Skeleton className="h-5 w-5 rounded" />
-                <Skeleton className="h-5 w-5 rounded" />
-                <Skeleton className="h-5 w-5 rounded" />
-                <Skeleton className="h-5 w-5 rounded" />
-              </>
-            ) : (
-              socialIcons.map(({ href, icon: Icon, color, label }, index) => (
-                <motion.a
-                  key={index}
-                  href={href}
-                  className={`text-gray-600 ${color} transition-colors`}
-                  whileHover={{ scale: 1.2, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                  aria-label={label}
-                >
-                  <Icon className="h-5 w-5" />
-                </motion.a>
-              ))
-            )}
+    <footer id="contacto" className="contact section-space">
+      <div className="wrap">
+        <div className="contact-grid">
+          <div><p className="role-kicker"><span aria-hidden="true"/>{copy.nav.contact}</p><h2>{copy.contact.title}</h2></div>
+          <div><p className="contact-lead">{copy.contact.lead}</p>
+            <a className="email-link" href={`mailto:${contactEmail}`}><Mail size={19}/>{contactEmail}</a>
+            <div className="socials">
+              <a href={links?.github || "https://github.com/RichardM20"} target="_blank" rel="noreferrer"><Github/>GitHub</a>
+              <a href={links?.linkedin || "https://www.linkedin.com/in/rickdeveloper/"} target="_blank" rel="noreferrer"><Linkedin/>LinkedIn</a>
+              {links?.whatsapp && <a href={links.whatsapp} target="_blank" rel="noreferrer"><MessageCircle/>WhatsApp</a>}
+            </div>
           </div>
-        </motion.div>
+        </div>
+        <div className="colophon"><span>© {new Date().getFullYear()} {profile?.name || "Richard Morales"}</span>
+          <a href="#inicio">{copy.contact.back} <ArrowUp size={15}/></a>
+        </div>
       </div>
     </footer>
   );

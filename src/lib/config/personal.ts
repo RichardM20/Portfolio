@@ -1,5 +1,7 @@
 import type { Skill } from "../types";
 
+export const contactEmail = "rlozano.developer@gmail.com";
+
 export const skills: Skill[] = [
   {
     name: "Flutter",

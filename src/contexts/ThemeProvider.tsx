@@ -1,6 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-
-const ThemeContext = createContext<{ isDark: boolean; toggleTheme: () => void } | undefined>(undefined);
+import { useEffect, useState, type ReactNode } from "react";
+import { ThemeContext } from "./ThemeContext";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [isDark, setIsDark] = useState(() => {
@@ -18,10 +17,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("useTheme requires ThemeProvider");
-  return context;
 }

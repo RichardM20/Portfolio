@@ -54,7 +54,9 @@
     ],
     "demo": "https://sgsaza.aza.cl/",
     "github": "",
-    "featured": true
+    "featured": true,
+    "image": "/projects/sgs-aza.webp",
+    "sourceImageHash": "d397bd16a041b219b4bdc4fedb2a166a42647f4f2282fda159fadc6e232c8bd0"
   },
   {
     "id": "1",
@@ -98,6 +100,8 @@
     ],
     "demo": "https://betterfly.com/es-cl/portal-de-clientes/",
     "github": "",
-    "featured": true
+    "featured": true,
+    "image": "/projects/betterfly-portal.webp",
+    "sourceImageHash": "14e4eef2c58fd37e23400ddf3e9e23d996e791db91f8fc53f7c30c98bafa21ca"
   }
 ]

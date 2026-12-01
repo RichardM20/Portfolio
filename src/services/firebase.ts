@@ -1,44 +1,10 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { env } from "../config/env";
-import { PersonalInfo, Project, SocialLinks, Stats } from "../lib/types";
-
-// Your web app's Firebase configuration
-const firebaseConfig = env.firebase;
-
-const app = initializeApp(firebaseConfig);
+import type { PersonalInfo, Project, SocialLinks, Stats } from "../lib/types";
 
 export class FirebaseServices {
-  static initializateServices = () => {
-    return app;
-  };
-
   static getAllProjects = async (): Promise<Project[]> => {
-    const response = await fetch(
-      "https://react-portfolioweb-default-rtdb.firebaseio.com/projects.json"
-    );
-
-    if (!response.ok) {
-      throw new Error("Error al obtener los datos");
-    }
-
-    const data = await response.json();
-
-    const projectsArray: Project[] = Object.keys(data).map((key) => ({
-      id: key,
-      title: data[key].title,
-      description: data[key].description,
-      tech: data[key].tech,
-      image: data[key].image || "",
-      github: data[key].github || "",
-      demo: data[key].demo || "",
-      featured: data[key].featured || false,
-      to: data[key].to,
-      date: data[key].date,
-      details: data[key].details,
-    }));
-
-    return projectsArray;
+    const response = await fetch("/.netlify/functions/project-catalog");
+    if (!response.ok) throw new Error("Error al obtener los proyectos");
+    return response.json();
   };
 
   static getProfile = async (): Promise<PersonalInfo> => {

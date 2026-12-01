@@ -1,5 +1,5 @@
 import { Download, Mail, MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactEmail } from "@/lib/config/personal";
 import type { PersonalInfo } from "@/lib/types";
@@ -8,23 +8,27 @@ import cvSpanish from "@/assets/Canvas es_CV.pdf";
 import { ProfileImage } from "./components/ProfileHero";
 
 function useCvLink(value: string | undefined, backup: string) {
-  const [file, setFile] = useState<{ source: string; url: string } | null>(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const source = value?.trim();
+  const href = source && /^https?:\/\//i.test(source) ? source : backup;
   useEffect(() => {
-    if (!source) return;
+    const anchor = ref.current;
+    if (!anchor || !source || source === href) return;
     const encoded = source.replace(/^data:application\/pdf;base64,/i, "");
     if (!encoded.startsWith("JVBER")) return;
     try {
       const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      setFile({ source, url });
-      return () => URL.revokeObjectURL(url);
+      anchor.href = url;
+      return () => {
+        if (anchor.href === url) anchor.href = href;
+        URL.revokeObjectURL(url);
+      };
     } catch {
-      // The bundled CV remains available if an upload is incomplete.
+      return;
     }
-  }, [source]);
-  if (source && /^https?:\/\//i.test(source)) return source;
-  return file && file.source === source ? file.url : backup;
+  }, [source, href]);
+  return { ref, href };
 }
 
 export function HeroSection({ profile }: { profile: PersonalInfo | null }) {
@@ -45,7 +49,7 @@ export function HeroSection({ profile }: { profile: PersonalInfo | null }) {
           <p className="intro-description">{copy.hero.description}</p>
           <div className="actions">
             <a className="button primary" href="#proyectos">{copy.hero.projects}</a>
-            <a className="button secondary" href={cv} download={`Richard_Morales_CV_${language.toUpperCase()}.pdf`}><Download size={16}/>{copy.hero.downloadCV}</a>
+            <a className="button secondary" {...cv} download={`Richard_Morales_CV_${language.toUpperCase()}.pdf`}><Download size={16}/>{copy.hero.downloadCV}</a>
             <a className="icon-control contact-shortcut" href={`mailto:${contactEmail}`} aria-label={copy.contact.email} title={copy.contact.email}><Mail size={18}/></a>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import { useMotionValue } from "framer-motion";
 
+const smoothStep = (t: number) => t * t * (3 - 2 * t);
+
 export function usePortraitDock() {
   const frame = useRef<HTMLDivElement>(null);
   const picture = useRef<HTMLDivElement>(null);
@@ -16,9 +18,10 @@ export function usePortraitDock() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function connect() {
-      if (!mobile.matches || !origin || !layer || !dock) return;
+      if (!mobile.matches || !origin?.parentElement || !layer || !dock) return;
       const photo = layer;
       const anchor = origin;
+      const grid = origin.parentElement;
       let startX = 0, startY = 0, endX = 0, endY = 0, endScale = 1;
       let previous = -1;
       let pending = 0;
@@ -29,13 +32,16 @@ export function usePortraitDock() {
         const fraction = Math.min(1, scroll / Math.max(1, startY - endY));
         if (fraction === previous) return;
         previous = fraction;
-        const eased = reduce.matches ? Number(fraction === 1) : fraction * fraction * (3 - 2 * fraction);
+        const photoPhase = reduce.matches ? fraction : Math.min(1, fraction / .72);
+        const eased = reduce.matches ? Number(fraction === 1) : smoothStep(photoPhase);
+        const nameProgress = reduce.matches ? eased : smoothStep(Math.max(0, (fraction - .6) / .4));
         const x = startX + (endX - startX) * eased;
-        const y = Math.max(endY, startY - scroll);
+        const y = startY + (endY - startY) * photoPhase;
         const scale = 1 + (endScale - 1) * eased;
-        photo.dataset.floating = fraction === 1 ? "docked" : "moving";
+        photo.dataset.floating = photoPhase === 1 ? "docked" : "moving";
         photo.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
         anchor.style.setProperty("--docked", String(eased));
+        grid.style.setProperty("--name-progress", String(nameProgress));
         progress.set(eased);
       }
 
@@ -61,7 +67,7 @@ export function usePortraitDock() {
       const observer = new ResizeObserver(measure);
       observer.observe(origin);
       observer.observe(dock);
-      if (origin.parentElement) observer.observe(origin.parentElement);
+      observer.observe(grid);
       if (dock.parentElement) observer.observe(dock.parentElement);
       measure();
       window.addEventListener("scroll", schedule, { passive: true });
@@ -77,6 +83,7 @@ export function usePortraitDock() {
         photo.style.removeProperty("transform");
         photo.style.removeProperty("width");
         anchor.style.removeProperty("--docked");
+        grid.style.removeProperty("--name-progress");
         progress.set(0);
       };
     }

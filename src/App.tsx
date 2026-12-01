@@ -4,8 +4,8 @@ import { Footer } from "./components/layout/Footer";
 import { HeroSection } from "./components/sections/hero/HeroSection";
 import { ProjectsSection } from "./components/sections/projects/ProjectsSection";
 import { AboutSection } from "./components/sections/AboutSection";
-import { LanguageProvider } from "./contexts/LanguageContext";
-import { ThemeProvider } from "./contexts/ThemeContext";
+import { LanguageProvider } from "./contexts/LanguageProvider";
+import { ThemeProvider } from "./contexts/ThemeProvider";
 import { useProfile } from "./hooks/useProfile";
 
 function Portfolio() {

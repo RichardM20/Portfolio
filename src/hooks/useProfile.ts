@@ -1,44 +1,38 @@
-import { PersonalInfo, SocialLinks, Stats } from '@/lib/types';
+import type { PersonalInfo, SocialLinks, Stats } from '@/lib/types';
 import { FirebaseServices } from '@/services/firebase';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+
+interface ProfileState {
+  personalInfo: PersonalInfo | null;
+  socialLinks: SocialLinks | null;
+  stats: Stats | null;
+  loading: boolean;
+  error: string | null;
+}
 
 export function useProfile() {
-  const [personalInfo, setPersonalInfo] = useState<PersonalInfo | null>(null);
-  const [socialLinks, setSocialLinks] = useState<SocialLinks | null>(null);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchProfileData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const [profileData, socialData, statsData] = await Promise.all([
-        FirebaseServices.getProfile(),
-        FirebaseServices.getSocialLinks(),
-        FirebaseServices.getStats()
-      ]);
-
-      setPersonalInfo(profileData);
-      setSocialLinks(socialData);
-      setStats(statsData);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'error al cargar datos');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [profile, setProfile] = useState<ProfileState>({
+    personalInfo: null,
+    socialLinks: null,
+    stats: null,
+    loading: true,
+    error: null,
+  });
 
   useEffect(() => {
-    fetchProfileData();
-  }, [fetchProfileData]);
+    let active = true;
+    Promise.all([
+      FirebaseServices.getProfile(),
+      FirebaseServices.getSocialLinks(),
+      FirebaseServices.getStats(),
+    ]).then(([personalInfo, socialLinks, stats]) => {
+      if (active) setProfile({ personalInfo, socialLinks, stats, loading: false, error: null });
+    }).catch(cause => {
+      const error = cause instanceof Error ? cause.message : 'Error al cargar el perfil';
+      if (active) setProfile(previous => ({ ...previous, loading: false, error }));
+    });
+    return () => { active = false; };
+  }, []);
 
-  return useMemo(() => ({
-    personalInfo,
-    socialLinks,
-    stats,
-    loading,
-    error
-  }), [personalInfo, socialLinks, stats, loading, error]);
+  return profile;
 }

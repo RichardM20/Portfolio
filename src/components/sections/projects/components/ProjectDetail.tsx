@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 import { ExternalLink, Github, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { Project } from "@/lib/types";
-import { externalLink, projectDate, projectImage, projectSummary, projectTitle } from "../presentation";
+import { externalLink, projectDate, projectSummary, projectTitle } from "../presentation";
 
 export function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
   const { copy, language } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
-  const image = projectImage(project);
+  const image = project.image;
   const demo = externalLink(project.demo);
   const github = externalLink(project.github);
 

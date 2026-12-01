@@ -1,13 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { LanguageContext } from "./LanguageContext";
 import { translations, type Language } from "@/lib/translations";
-
-interface LanguageContextType {
-  language: Language;
-  setLanguage: (language: Language) => void;
-  copy: typeof translations.es;
-}
-
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() =>
@@ -24,10 +17,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (!context) throw new Error("useLanguage requires LanguageProvider");
-  return context;
 }

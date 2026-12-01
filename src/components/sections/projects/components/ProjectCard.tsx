@@ -1,12 +1,12 @@
 import { BookOpen, Code2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { Project } from "@/lib/types";
-import { projectDate, projectImage, projectSummary, projectTitle } from "../presentation";
+import { projectDate, projectSummary, projectTitle } from "../presentation";
 
 export function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
   const { copy, language } = useLanguage();
   const title = projectTitle(project, language);
-  const image = projectImage(project);
+  const image = project.image;
   const tags = project.title === "SGS AZA" ? ["Flutter", "Riverpod", "AWS Lambda"] : project.tech?.slice(0, 3);
   return (
     <article className="case-card">

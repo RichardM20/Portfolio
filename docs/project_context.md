@@ -10,6 +10,26 @@ La interfaz usa Instrument Sans variable alojada en el repositorio. El tema clar
 
 El brillo cian de los contornos avanza desde el borde del retrato hacia afuera en ciclos de ocho segundos. La onda se pausa fuera de la vista y respeta la preferencia de movimiento reducido.
 
+En móvil, el nombre se alinea con el texto de la portada cuando la foto se recoge en el encabezado. Al volver arriba recupera el espacio lateral del retrato.
+
 El sitio conserva español e inglés. El botón de correo de la portada y el enlace de contacto usan `rlozano.developer@gmail.com`. Las descargas utilizan el CV publicado para cada idioma y disponen de una copia local de respaldo. Los dos casos de la selección tienen capturas optimizadas y contenido local para mostrarse mientras llega el catálogo.
 
 Se verificaron la compilación de producción, la vista de escritorio, la navegación y el ancho en móvil, el cambio de tema e idioma, los filtros, el detalle de ambos casos y las descargas de los dos CV. En móvil se probó que el menú queda por encima del retrato en portada y durante el desplazamiento, y que el círculo se mantiene junto al logo al llegar a contacto. El alcance de esta entrega fue local.
+
+## Auditoría del rediseño
+
+El commit local `32bab62` guarda el rediseño anterior al ajuste de alineación del nombre. El usuario confirmó que los CV publicados en Firebase pueden conservar el correo anterior.
+
+El catálogo se sirve con una función de Netlify que consulta los proyectos de Firebase. Vite usa el mismo código en desarrollo y en la vista previa. En la medición con 16 proyectos, el JSON sin comprimir pasó de 5.546.947 a 17.320 bytes. Las capturas se cargan por separado. Los dos destacados usan las copias WebP locales mientras coincidan con la imagen de origen. La caché del navegador dura un minuto y la de Netlify, cinco.
+
+Una colección vacía devuelve una lista vacía. Los registros nulos o sin título se omiten individualmente, conservando las claves de los demás proyectos. Un fallo al consultar Firebase activa el reintento del catálogo.
+
+La configuración de ESLint usa el parser y los plugins declarados en el proyecto. Se verificaron `npm run lint`, `npm test`, la compilación de producción, las seis tarjetas profesionales, las nueve personales y las imágenes de los detalles. La publicación en Netlify queda pendiente.
+
+## Mantenimiento de dependencias
+
+Se quitaron los comentarios redundantes del código y la configuración. La instalación con Node 24 utiliza el archivo de bloqueo de npm. El perfil, los proyectos y los CV siguen leyéndose por HTTP desde Firebase, por lo que se retiró el SDK que se inicializaba sin usarse. Netlify tiene configurada la compilación con Node 24.
+
+El 1 de diciembre de 2026, la auditoría de npm pasó de 26 vulnerabilidades conocidas, tres críticas, a cero para el árbol completo y para las dependencias de producción. Pasaron ESLint, las comprobaciones de TypeScript, las cinco pruebas y la compilación. En la vista local se verificaron las descargas de ambos CV y los seis proyectos del filtro profesional.
+
+La rama de entrega es `v3-design` en `RichardM20/Portfolio`. El directorio `dist/` lo genera Netlify durante la compilación y Git lo ignora.

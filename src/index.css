@@ -198,14 +198,26 @@ main:focus { outline: none; }
   .main-nav a { padding: .65rem .8rem; }
   .header-controls { gap: .42rem; }
   .intro { overflow: visible; }
-  .intro-grid { grid-template-columns: clamp(5rem, 24vw, 9rem) minmax(0, 1fr); gap: 0 clamp(.8rem, 4.4vw, 1.75rem); padding-block: 2.25rem 2.75rem; }
+  .intro-grid {
+    --portrait-width: clamp(5rem, 24vw, 9rem);
+    --portrait-gap: clamp(.8rem, 4.4vw, 1.75rem);
+    grid-template-columns: var(--portrait-width) minmax(0, 1fr);
+    gap: 0 var(--portrait-gap);
+    padding-block: 2.25rem 2.75rem;
+  }
   .intro-copy { display: contents; }
   .intro-copy > * { grid-column: 1 / -1; }
   .intro-meta { grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: 1.3rem; }
   .intro-meta .role-kicker { font-size: .75rem; gap: .5rem; }
   .intro-meta .role-kicker > span { width: 1.1rem; }
   .mobile-location { display: inline-flex; align-items: center; gap: .25rem; font-size: .84rem; color: var(--secondary-ink); }
-  .intro h1 { grid-column: 2; grid-row: 2; font-size: clamp(3.05rem, 13.5vw, 5.4rem); margin: 0 0 0 -.045em; }
+  .intro h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: clamp(3.05rem, 13.5vw, 5.4rem);
+    margin: 0;
+    margin-inline-start: calc((var(--portrait-width) + var(--portrait-gap)) * (1 - var(--name-progress, 0)));
+  }
   .intro-specialty { margin-top: 1.1rem; }
   .intro-description { font-size: 1rem; max-width: 34ch; }
   .actions { margin-top: 1.3rem; }

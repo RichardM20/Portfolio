@@ -8,9 +8,10 @@ import {
 
 const DB_URL = (
   process.env.FIREBASE_DB_URL ||
+  process.env.VITE_FIREBASE_DATABASE_URL ||
   "https://react-portfolioweb-default-rtdb.firebaseio.com"
 ).replace(/\/+$/, "");
-const API_KEY = process.env.FIREBASE_API_KEY || "";
+const API_KEY = process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || "";
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 
 const TOKEN_COOKIE = "portfolio_admin_token";

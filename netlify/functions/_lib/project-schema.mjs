@@ -93,3 +93,32 @@ export function sanitizeProjectInput(raw) {
 
   return { data: { ...base, image }, keepImage: false };
 }
+
+export function sanitizeCvValue(raw) {
+  if (raw === undefined) return { skip: true };
+  if (typeof raw !== "string") return { error: "Formato de CV inválido." };
+  const trimmed = raw.trim();
+  if (!trimmed) return { value: "" };
+  if (/^https?:\/\//i.test(trimmed)) {
+    const url = sanitizeExternalUrl(trimmed);
+    return url ? { value: url } : { error: "URL de CV inválida (usa http:// o https://)." };
+  }
+  const match = /^data:application\/pdf;base64,([A-Za-z0-9+/=\s]+)$/i.exec(trimmed);
+  const payload = match?.[1]?.replace(/\s+/g, "");
+  if (payload && payload.startsWith("JVBER")) {
+    return { value: `data:application/pdf;base64,${payload}` };
+  }
+  return { error: "El archivo debe ser un PDF válido o una URL https://." };
+}
+
+export function sanitizeCvPatch(raw) {
+  if (!raw || typeof raw !== "object") return { error: "Datos de CV inválidos." };
+  const patch = {};
+  for (const key of ["cv_es", "cv"]) {
+    const result = sanitizeCvValue(raw[key]);
+    if (result.error) return { error: result.error };
+    if (!result.skip) patch[key] = result.value;
+  }
+  if (Object.keys(patch).length === 0) return { error: "No hay cambios para guardar." };
+  return { patch };
+}

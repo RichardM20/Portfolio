@@ -2,6 +2,7 @@ import { createSign } from "node:crypto";
 import {
   isValidId,
   normalizeCatalog,
+  sanitizeCvPatch,
   sanitizeProjectInput,
 } from "./_lib/project-schema.mjs";
 
@@ -236,6 +237,25 @@ function catalogImageLink(id, image) {
   return `/.netlify/functions/project-catalog?image=${encodeURIComponent(id)}`;
 }
 
+function summarizeCv(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const trimmed = value.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return trimmed.includes("JVBER") ? "pdf" : "";
+}
+
+async function fetchCvSummary(accessToken) {
+  const [esRes, enRes] = await Promise.all([
+    dbFetch("profile/cv_es", accessToken),
+    dbFetch("profile/cv", accessToken),
+  ]);
+  const [esVal, enVal] = await Promise.all([
+    esRes.ok ? esRes.json().catch(() => "") : "",
+    enRes.ok ? enRes.json().catch(() => "") : "",
+  ]);
+  return { es: summarizeCv(esVal), en: summarizeCv(enVal) };
+}
+
 async function nextProjectId(accessToken) {
   const res = await dbFetch("projects", accessToken, { extra: "shallow=true" });
   const existing = res.ok ? await res.json() : null;
@@ -266,7 +286,10 @@ export default async function adminApi(request) {
         return json({ error: "No autorizado" }, 401, clearCookies(request));
 
       const accessToken = await getAdminAccessToken();
-      const res = await dbFetch("projects", accessToken);
+      const [res, cv] = await Promise.all([
+        dbFetch("projects", accessToken),
+        fetchCvSummary(accessToken),
+      ]);
       if (!res.ok)
         return json(
           { error: "Error leyendo proyectos de Firebase" },
@@ -278,7 +301,7 @@ export default async function adminApi(request) {
       const projects = normalizeCatalog(data, catalogImageLink).sort((a, b) =>
         b.date.localeCompare(a.date),
       );
-      return json({ projects, email: auth.email }, 200, auth.cookies);
+      return json({ projects, cv, email: auth.email }, 200, auth.cookies);
     }
 
     if (request.method !== "POST")
@@ -346,7 +369,7 @@ export default async function adminApi(request) {
       if (!isValidId(id))
         return json({ error: "ID inválido" }, 400, auth.cookies);
 
-      const method = incomingId && parsed.keepImage ? "PATCH" : "PUT";
+      const method = incomingId ? "PATCH" : "PUT";
       const writeRes = await dbFetch(`projects/${encodeURIComponent(id)}`, accessToken, {
         method,
         headers: { "Content-Type": "application/json" },
@@ -371,6 +394,23 @@ export default async function adminApi(request) {
         200,
         auth.cookies,
       );
+    }
+
+    if (body.action === "save_cv") {
+      const parsed = sanitizeCvPatch(body.cv);
+      if (parsed.error) return json({ error: parsed.error }, 400, auth.cookies);
+
+      const writeRes = await dbFetch("profile", accessToken, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.patch),
+      });
+      if (!writeRes.ok) {
+        return json({ error: "Firebase rechazó la actualización del CV." }, 502, auth.cookies);
+      }
+
+      const cv = await fetchCvSummary(accessToken);
+      return json({ cv }, 200, auth.cookies);
     }
 
     if (body.action === "delete") {

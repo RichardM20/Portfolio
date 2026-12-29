@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  sanitizeCvPatch,
   sanitizeExternalUrl,
   sanitizeProjectInput,
 } from "../netlify/functions/_lib/project-schema.mjs";
@@ -50,4 +51,17 @@ test("adminApi fails closed when required env vars are absent", async () => {
     new Request("https://portfolio.example/.netlify/functions/admin-api"),
   );
   assert.equal(res.status, 500);
+});
+
+test("sanitizeCvPatch patches only provided keys and validates PDF/URL", () => {
+  const okPdf = sanitizeCvPatch({ cv_es: "data:application/pdf;base64,JVBERi0xLjQK" });
+  assert.deepEqual(okPdf.patch, { cv_es: "data:application/pdf;base64,JVBERi0xLjQK" });
+  assert.equal("cv" in okPdf.patch, false);
+
+  const okUrl = sanitizeCvPatch({ cv: "https://example.com/cv-en.pdf" });
+  assert.deepEqual(okUrl.patch, { cv: "https://example.com/cv-en.pdf" });
+
+  assert.ok(sanitizeCvPatch({ cv_es: "data:application/pdf;base64,NOTAPDF" }).error);
+  assert.ok(sanitizeCvPatch({ cv: "javascript:alert(1)" }).error);
+  assert.ok(sanitizeCvPatch({}).error);
 });

@@ -1,5 +1,5 @@
 import type { Project } from "@/lib/types";
-import type { DraftProject } from "@/lib/types/admin";
+import type { CvPatch, CvSummary, DraftProject } from "@/lib/types/admin";
 
 const API_URL = "/.netlify/functions/admin-api";
 
@@ -14,7 +14,15 @@ async function request<T>(init?: RequestInit): Promise<T> {
 }
 
 export function fetchAdminProjects() {
-  return request<{ projects: Project[]; email: string }>();
+  return request<{ projects: Project[]; cv: CvSummary; email: string }>();
+}
+
+export function saveAdminCv(cv: CvPatch) {
+  return request<{ cv: CvSummary }>({
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "save_cv", cv }),
+  });
 }
 
 export function loginAdmin(email: string, password: string) {

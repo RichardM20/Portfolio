@@ -1,18 +1,23 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Project } from "@/lib/types";
-import type { AdminFilter, DraftProject } from "@/lib/types/admin";
+import type { AdminFilter, AdminSection, CvPatch, CvSummary, DraftProject } from "@/lib/types/admin";
 import {
   deleteAdminProject,
   fetchAdminProjects,
   logoutAdmin,
+  saveAdminCv,
   saveAdminProject,
   UnauthorizedError,
 } from "@/services/admin";
 
+const emptyCv: CvSummary = { es: "", en: "" };
+
 export function useAdmin() {
   const [authState, setAuthState] = useState<"checking" | "guest" | "ready">("checking");
+  const [section, setSection] = useState<AdminSection>("projects");
   const [email, setEmail] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
+  const [cv, setCv] = useState<CvSummary>(emptyCv);
   const [filter, setFilter] = useState<AdminFilter>("all");
   const [status, setStatus] = useState<{ type: "ok" | "error"; text: string } | null>(null);
   const [draft, setDraft] = useState<DraftProject | null>(null);
@@ -23,6 +28,7 @@ export function useAdmin() {
     try {
       const data = await fetchAdminProjects();
       setProjects(data.projects);
+      setCv(data.cv || emptyCv);
       setEmail(data.email);
       setAuthState("ready");
     } catch (err) {
@@ -31,7 +37,7 @@ export function useAdmin() {
         setProjects([]);
       } else {
         setAuthState("ready");
-        setStatus({ type: "error", text: err instanceof Error ? err.message : "Error cargando proyectos" });
+        setStatus({ type: "error", text: err instanceof Error ? err.message : "Error cargando datos" });
       }
     }
   }, []);
@@ -42,6 +48,7 @@ export function useAdmin() {
       .then(data => {
         if (!active) return;
         setProjects(data.projects);
+        setCv(data.cv || emptyCv);
         setEmail(data.email);
         setAuthState("ready");
       })
@@ -50,7 +57,7 @@ export function useAdmin() {
         if (err instanceof UnauthorizedError) setAuthState("guest");
         else {
           setAuthState("ready");
-          setStatus({ type: "error", text: err instanceof Error ? err.message : "Error cargando proyectos" });
+          setStatus({ type: "error", text: err instanceof Error ? err.message : "Error cargando datos" });
         }
       });
     return () => { active = false; };
@@ -60,6 +67,7 @@ export function useAdmin() {
     await logoutAdmin().catch(() => {});
     setAuthState("guest");
     setProjects([]);
+    setCv(emptyCv);
     setDraft(null);
   }, []);
 
@@ -78,6 +86,23 @@ export function useAdmin() {
       setSaving(false);
     }
   }, [syncProjects]);
+
+  const saveCv = useCallback(async (patch: CvPatch) => {
+    setSaving(true);
+    setStatus(null);
+    try {
+      const res = await saveAdminCv(patch);
+      setCv(res.cv);
+      setStatus({ type: "ok", text: "CV actualizado correctamente." });
+      return true;
+    } catch (err) {
+      if (err instanceof UnauthorizedError) setAuthState("guest");
+      else setStatus({ type: "error", text: err instanceof Error ? err.message : "Error actualizando CV." });
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }, []);
 
   const remove = useCallback(async (project: Project) => {
     if (!window.confirm(`¿Eliminar "${project.title}"?`)) return;
@@ -100,9 +125,12 @@ export function useAdmin() {
 
   return {
     authState,
+    section,
+    setSection,
     email,
     projects,
     visibleProjects,
+    cv,
     filter,
     setFilter,
     status,
@@ -113,6 +141,7 @@ export function useAdmin() {
     saving,
     syncProjects,
     save,
+    saveCv,
     remove,
     logout,
   };

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowLeft, LogOut, Plus, X } from "lucide-react";
 import { useAdmin } from "@/hooks/useAdmin";
+import { CvSection } from "./components/CvSection";
 import { LoginForm } from "./components/LoginForm";
 import { ProjectFormModal } from "./components/ProjectFormModal";
 import { ProjectGrid } from "./components/ProjectGrid";
@@ -33,14 +34,16 @@ export default function AdminPanel() {
               <ArrowLeft size={18} />
             </a>
             <div>
-              <h1>Admin · Proyectos</h1>
+              <h1>Admin · Portafolio</h1>
               {admin.email && <p className="admin-muted">{admin.email}</p>}
             </div>
           </div>
           <div className="admin-header-actions">
-            <button onClick={() => admin.setDraft(emptyDraft())} className="button primary">
-              <Plus size={16} /> Nuevo proyecto
-            </button>
+            {admin.section === "projects" && (
+              <button onClick={() => admin.setDraft(emptyDraft())} className="button primary">
+                <Plus size={16} /> Nuevo proyecto
+              </button>
+            )}
             <button onClick={admin.logout} className="button secondary">
               <LogOut size={15} /> Salir
             </button>
@@ -56,14 +59,29 @@ export default function AdminPanel() {
           </div>
         )}
 
-        <ProjectGrid
-          projects={admin.visibleProjects}
-          totalCount={admin.projects.length}
-          filter={admin.filter}
-          onFilterChange={admin.setFilter}
-          onEdit={project => admin.setDraft(toDraft(project))}
-          onDelete={admin.remove}
-        />
+        <div className="admin-toolbar">
+          <div className="filters" role="group" aria-label="Sección">
+            <button aria-pressed={admin.section === "projects"} onClick={() => admin.setSection("projects")}>
+              Proyectos ({admin.projects.length})
+            </button>
+            <button aria-pressed={admin.section === "cv"} onClick={() => admin.setSection("cv")}>
+              CV (PDF)
+            </button>
+          </div>
+        </div>
+
+        {admin.section === "projects" ? (
+          <ProjectGrid
+            projects={admin.visibleProjects}
+            totalCount={admin.projects.length}
+            filter={admin.filter}
+            onFilterChange={admin.setFilter}
+            onEdit={project => admin.setDraft(toDraft(project))}
+            onDelete={admin.remove}
+          />
+        ) : (
+          <CvSection cv={admin.cv} saving={admin.saving} onSave={admin.saveCv} onError={admin.showError} />
+        )}
       </main>
 
       {admin.draft && (

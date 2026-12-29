@@ -12,6 +12,7 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_EMAIL"
 
 [[headers]]
   for = "/*"

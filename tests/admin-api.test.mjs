@@ -6,6 +6,7 @@ import {
   sanitizeProjectInput,
 } from "../netlify/functions/_lib/project-schema.mjs";
 import adminApi from "../netlify/functions/admin-api.mjs";
+import adminRoute from "../netlify/edge-functions/admin-route.js";
 
 test("sanitizeExternalUrl rejects unsafe schemes and preserves http/https", () => {
   assert.equal(sanitizeExternalUrl("javascript:alert(1)"), null);
@@ -70,4 +71,24 @@ test("sanitizeCvPatch patches only provided keys and validates PDF/URL", () => {
   );
   assert.ok(sanitizeCvPatch({ cv: "javascript:alert(1)" }).error);
   assert.ok(sanitizeCvPatch({}).error);
+});
+
+test("adminRoute edge function injects x-admin meta only on matching ADMIN_PATH", async () => {
+  const prev = globalThis.Netlify;
+  globalThis.Netlify = { env: { get: key => (key === "ADMIN_PATH" ? "/secreto-test" : undefined) } };
+  try {
+    const baseHtml = "<html><head></head><body></body></html>";
+    const next = () => new Response(baseHtml, { headers: { "content-type": "text/html" } });
+
+    const pubRes = await adminRoute(new Request("https://portfolio.example/"), { next });
+    assert.equal((await pubRes.text()).includes('name="x-admin"'), false);
+
+    const adminRes = await adminRoute(new Request("https://portfolio.example/secreto-test"), { next });
+    const adminHtml = await adminRes.text();
+    assert.equal(adminHtml.includes('<meta name="x-admin" content="1" />'), true);
+    assert.equal(adminRes.headers.get("x-robots-tag"), "noindex, nofollow");
+    assert.equal(adminRes.headers.get("cache-control"), "no-store");
+  } finally {
+    globalThis.Netlify = prev;
+  }
 });

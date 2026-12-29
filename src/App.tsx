@@ -10,11 +10,9 @@ import { ThemeProvider } from "./contexts/ThemeProvider";
 import { useProfile } from "./hooks/useProfile";
 
 const AdminPanel = lazy(() => import("./components/admin/AdminPanel"));
-const ADMIN_PATH = (import.meta.env.VITE_ADMIN_PATH || "/gestion-privada-rj").replace(/\/+$/, "");
 
-function isAdminRoute() {
-  const current = window.location.pathname.replace(/\/+$/, "") || "/";
-  return current === ADMIN_PATH;
+function isAdminEntry() {
+  return document.querySelector('meta[name="x-admin"]')?.getAttribute("content") === "1";
 }
 
 function Portfolio() {
@@ -33,7 +31,7 @@ function Portfolio() {
 }
 
 export default function App() {
-  const content = isAdminRoute() ? (
+  const content = isAdminEntry() ? (
     <Suspense fallback={<div className="wrap catalog-message">Cargando...</div>}>
       <AdminPanel />
     </Suspense>

@@ -10,7 +10,9 @@ function safeEqual(a, b) {
 }
 
 export default async function adminRoute(request, context) {
-  const raw = (Netlify.env.get("ADMIN_PATH") || "").trim().replace(/\/+$/, "");
+  const raw = (Netlify.env.get("ADMIN_PATH") || Netlify.env.get("VITE_ADMIN_PATH") || "")
+    .trim()
+    .replace(/\/+$/, "");
   if (!raw) return context.next();
 
   const target = raw.startsWith("/") ? raw : `/${raw}`;
@@ -26,6 +28,8 @@ export default async function adminRoute(request, context) {
     '  <meta name="x-admin" content="1" />\n  </head>',
   );
   const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  headers.delete("content-encoding");
   headers.set("Cache-Control", "no-store");
   headers.set("X-Robots-Tag", "noindex, nofollow");
   return new Response(html, { status: response.status, headers });

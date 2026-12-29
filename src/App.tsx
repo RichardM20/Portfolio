@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
@@ -7,6 +8,14 @@ import { AboutSection } from "./components/sections/AboutSection";
 import { LanguageProvider } from "./contexts/LanguageProvider";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 import { useProfile } from "./hooks/useProfile";
+
+const AdminPanel = lazy(() => import("./components/admin/AdminPanel"));
+const ADMIN_PATH = (import.meta.env.VITE_ADMIN_PATH || "/gestion-privada-rj").replace(/\/+$/, "");
+
+function isAdminRoute() {
+  const current = window.location.pathname.replace(/\/+$/, "") || "/";
+  return current === ADMIN_PATH;
+}
 
 function Portfolio() {
   const { personalInfo, socialLinks, stats } = useProfile();
@@ -24,5 +33,12 @@ function Portfolio() {
 }
 
 export default function App() {
-  return <ErrorBoundary><ThemeProvider><LanguageProvider><Portfolio /></LanguageProvider></ThemeProvider></ErrorBoundary>;
+  const content = isAdminRoute() ? (
+    <Suspense fallback={<div className="wrap catalog-message">Cargando...</div>}>
+      <AdminPanel />
+    </Suspense>
+  ) : (
+    <Portfolio />
+  );
+  return <ErrorBoundary><ThemeProvider><LanguageProvider>{content}</LanguageProvider></ThemeProvider></ErrorBoundary>;
 }

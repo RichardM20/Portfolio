@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { Buffer } from "node:buffer";
 import selected from "../../src/lib/config/selected-projects.json" with { type: "json" };
+import { isValidId, normalizeCatalog } from "./_lib/project-schema.mjs";
 
 const projectsUrl = "https://react-portfolioweb-default-rtdb.firebaseio.com/projects";
 const optimized = new Map(selected.map(project => [project.id, project]));
@@ -13,34 +14,6 @@ function imageLink(id, image) {
     return snapshot.image;
   }
   return `/.netlify/functions/project-catalog?image=${encodeURIComponent(id)}`;
-}
-
-function localized(value) {
-  return {
-    es: typeof value?.es === "string" ? value.es : "",
-    en: typeof value?.en === "string" ? value.en : "",
-  };
-}
-
-function catalog(data) {
-  if (data === null) return [];
-  if (typeof data !== "object") throw new Error("Invalid projects collection");
-  return Object.entries(data).flatMap(([id, row]) => {
-    if (typeof row?.title !== "string" || !row.title.trim()) return [];
-    return [{
-      id,
-      title: row.title,
-      to: typeof row.to === "string" ? row.to : "",
-      date: typeof row.date === "string" ? row.date : "",
-      featured: row.featured === true,
-      description: localized(row.description),
-      details: Array.isArray(row.details) ? row.details.filter(Boolean).map(localized) : [],
-      tech: Array.isArray(row.tech) ? row.tech.filter(item => typeof item === "string") : [],
-      github: typeof row.github === "string" ? row.github : "",
-      demo: typeof row.demo === "string" ? row.demo : "",
-      image: imageLink(id, row.image),
-    }];
-  });
 }
 
 const cacheHeaders = {
@@ -71,13 +44,13 @@ function imageResponse(value) {
 export default async function projectCatalog(request) {
   if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
   const id = new URL(request.url).searchParams.get("image");
-  if (id !== null && (!id || /[.#$[\]/\p{Cc}]/u.test(id))) return new Response(null, { status: 400 });
+  if (id !== null && !isValidId(id)) return new Response(null, { status: 400 });
   try {
     const url = id === null ? `${projectsUrl}.json` : `${projectsUrl}/${encodeURIComponent(id)}/image.json`;
     const upstream = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!upstream.ok) return new Response(null, { status: 502 });
     const data = await upstream.json();
-    return id === null ? Response.json(catalog(data), { headers: cacheHeaders }) : imageResponse(data);
+    return id === null ? Response.json(normalizeCatalog(data, imageLink), { headers: cacheHeaders }) : imageResponse(data);
   } catch {
     return new Response(null, { status: 502 });
   }

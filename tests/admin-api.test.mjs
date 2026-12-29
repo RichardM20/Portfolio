@@ -73,12 +73,16 @@ test("sanitizeCvPatch patches only provided keys and validates PDF/URL", () => {
   assert.ok(sanitizeCvPatch({}).error);
 });
 
-test("adminRoute edge function injects x-admin meta only on matching ADMIN_PATH", async () => {
+test("adminRoute edge function injects x-admin meta only on matching ADMIN_PATH", async t => {
   const prev = globalThis.Netlify;
   globalThis.Netlify = { env: { get: key => (key === "ADMIN_PATH" ? "/secreto-test" : undefined) } };
   try {
     const baseHtml = "<html><head></head><body></body></html>";
     const next = () => new Response(baseHtml, { headers: { "content-type": "text/html" } });
+    t.mock.method(globalThis, "fetch", async url => {
+      assert.equal(new URL(url).pathname, "/index.html");
+      return new Response(baseHtml, { headers: { "content-type": "text/html" } });
+    });
 
     const pubRes = await adminRoute(new Request("https://portfolio.example/"), { next });
     assert.equal((await pubRes.text()).includes('name="x-admin"'), false);

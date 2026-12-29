@@ -10,7 +10,11 @@ function safeEqual(a, b) {
 }
 
 export default async function adminRoute(request, context) {
-  const raw = (Netlify.env.get("ADMIN_PATH") || Netlify.env.get("VITE_ADMIN_PATH") || "")
+  const raw = (
+    Netlify.env.get("ADMIN_PATH") ||
+    Netlify.env.get("VITE_ADMIN_PATH") ||
+    ""
+  )
     .trim()
     .replace(/\/+$/, "");
   if (!raw) return context.next();
@@ -19,7 +23,9 @@ export default async function adminRoute(request, context) {
   const current = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
   if (!safeEqual(current, target)) return context.next();
 
-  const response = await context.next();
+  const response = await fetch(new URL("/index.html", request.url), {
+    headers: { accept: "text/html" },
+  });
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.includes("text/html")) return response;
 

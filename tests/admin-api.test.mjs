@@ -54,14 +54,20 @@ test("adminApi fails closed when required env vars are absent", async () => {
 });
 
 test("sanitizeCvPatch patches only provided keys and validates PDF/URL", () => {
-  const okPdf = sanitizeCvPatch({ cv_es: "data:application/pdf;base64,JVBERi0xLjQK" });
-  assert.deepEqual(okPdf.patch, { cv_es: "data:application/pdf;base64,JVBERi0xLjQK" });
+  const okPdf = sanitizeCvPatch({
+    cv_es: "data:application/pdf;base64,JVBERi0xLjQK",
+  });
+  assert.deepEqual(okPdf.patch, {
+    cv_es: "data:application/pdf;base64,JVBERi0xLjQK",
+  });
   assert.equal("cv" in okPdf.patch, false);
 
   const okUrl = sanitizeCvPatch({ cv: "https://example.com/cv-en.pdf" });
   assert.deepEqual(okUrl.patch, { cv: "https://example.com/cv-en.pdf" });
 
-  assert.ok(sanitizeCvPatch({ cv_es: "data:application/pdf;base64,NOTAPDF" }).error);
+  assert.ok(
+    sanitizeCvPatch({ cv_es: "data:application/pdf;base64,NOTAPDF" }).error,
+  );
   assert.ok(sanitizeCvPatch({ cv: "javascript:alert(1)" }).error);
   assert.ok(sanitizeCvPatch({}).error);
 });

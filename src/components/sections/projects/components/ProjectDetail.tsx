@@ -30,7 +30,7 @@ export function ProjectDetail({ projects, index, onNavigate, onClose }: ProjectD
   };
 
   return (
-    <dialog {...dialog} className="case-dialog" aria-labelledby="case-title">
+    <dialog {...dialog} className="case-dialog case-detail" aria-labelledby="case-title">
       <div className="detail-close">
         <button className="icon-control" aria-label={copy.projects.close} onClick={onClose}><X size={18}/></button>
       </div>

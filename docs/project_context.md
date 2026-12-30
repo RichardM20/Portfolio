@@ -42,7 +42,7 @@ Netlify publicó el commit `0e5516d` de `v3-design` el 1 de diciembre de 2026 a 
 
 Este apartado sustituye la descripción visual anterior. El diseño parte de la pantalla «Portafolio Desarrollador Full Stack» de Stitch, con los textos y enlaces de la v3. Usa Sora en títulos, Instrument Sans en texto y Space Mono en etiquetas, alojadas en `public/fonts`. Los colores viven como variables en `src/styles/base.css` y las piezas compartidas con el panel privado, en `src/styles/components.css`. El sitio abre siempre en claro, como la pantalla de Stitch, y guarda el tema solo cuando la persona lo cambia. La paleta oscura usa los tonos índigo y pizarra de esa pantalla.
 
-El retrato es un círculo con las redes debajo. Se retiraron la silueta animada, el acople del retrato al encabezado en móvil y `framer-motion`. Los proyectos forman un carril de cartas y el detalle permite pasar de un caso a otro. Las herramientas usan el patrón de pasos de Stitch.
+El retrato es un círculo con las redes debajo. Se retiraron la silueta animada, el acople del retrato al encabezado en móvil y `framer-motion`. Los proyectos forman un mazo de cartas que se separan al pasar el cursor o enfocarlas; al abrir una, se expande hasta el detalle con la API View Transitions. En pantallas táctiles las cartas se apilan al deslizar. El detalle permite pasar de un caso a otro. Las herramientas usan el patrón de pasos de Stitch.
 
 La experiencia por pasos usa los textos del CV publicado en Firebase, copiados en `src/lib/config/experience.ts`; al cambiar el CV hay que actualizar ese archivo.
 

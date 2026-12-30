@@ -1,33 +1,60 @@
-import { ExternalLink, Github, X } from "lucide-react";
+import type { MouseEvent } from "react";
+import { ChevronLeft, ChevronRight, Code2, ExternalLink, Github, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useModalDialog } from "@/hooks/useModalDialog";
 import type { Project } from "@/lib/types";
 import { externalLink, projectDate, projectSummary, projectTitle } from "../presentation";
 
-export function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
+interface ProjectDetailProps {
+  projects: Project[];
+  index: number;
+  onNavigate: (index: number) => void;
+  onClose: () => void;
+}
+
+const twoDigits = (value: number) => String(value).padStart(2, "0");
+
+export function ProjectDetail({ projects, index, onNavigate, onClose }: ProjectDetailProps) {
   const { copy, language } = useLanguage();
   const dialog = useModalDialog(onClose);
-  const image = project.image;
+  const project = projects[index];
+  const title = projectTitle(project, language);
+  const date = projectDate(project, language);
   const demo = externalLink(project.demo);
   const github = externalLink(project.github);
 
+  const navigate = (step: 1 | -1) => (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.closest("dialog")?.scrollTo(0, 0);
+    onNavigate((index + step + projects.length) % projects.length);
+  };
+
   return (
     <dialog {...dialog} className="case-dialog" aria-labelledby="case-title">
-      <div className="dialog-inner">
-        <div className="dialog-top"><span>{project.to} · {projectDate(project, language)}</span>
-          <button autoFocus className="icon-control" aria-label={copy.projects.close} onClick={onClose}><X size={18}/></button>
+      <div className="detail-close">
+        <button className="icon-control" aria-label={copy.projects.close} onClick={onClose}><X size={18}/></button>
+      </div>
+      <div className="detail-banner" key={project.id}>
+        {project.image ? <img src={project.image} alt={title}/> : <Code2 size={56} aria-hidden="true"/>}
+      </div>
+      <div className="dialog-inner detail-body">
+        <div className="case-meta">
+          <span className="case-client">{[project.to, date].filter(Boolean).join(" · ")}</span>
+          <span className="detail-counter" aria-live="polite">{twoDigits(index + 1)} / {twoDigits(projects.length)}</span>
         </div>
-        <h2 id="case-title">{projectTitle(project, language)}</h2>
+        <h2 id="case-title">{title}</h2>
         <p className="body-text">{projectSummary(project, language)}</p>
-        {image && <img className="detail-image" src={image} alt={projectTitle(project, language)}/>}
-        {!!project.details?.length && <>
+        {!!project.tech?.length && <ul className="tags" aria-label={copy.projects.tech}>{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>}
+        {!!project.details?.length && <div className="detail-box">
           <h3>{copy.projects.details}</h3>
-          <ul className="contributions">{project.details.map((item, index) => <li key={index}>{item[language] || item.es}</li>)}</ul>
-        </>}
-        {!!project.tech?.length && <><h3>{copy.projects.tech}</h3><ul className="tags">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul></>}
+          <ul className="contributions">{project.details.map((item, position) => <li key={position}>{item[language] || item.es}</li>)}</ul>
+        </div>}
         {(demo || github) && <div className="actions">
           {demo && <a className="button primary" href={demo} target="_blank" rel="noreferrer"><ExternalLink size={16}/>{copy.projects.demo}</a>}
           {github && <a className="button secondary" href={github} target="_blank" rel="noreferrer"><Github size={16}/>{copy.projects.code}</a>}
+        </div>}
+        {projects.length > 1 && <div className="detail-nav">
+          <button onClick={navigate(-1)}><ChevronLeft size={18}/>{copy.projects.previous}</button>
+          <button onClick={navigate(1)}>{copy.projects.next}<ChevronRight size={18}/></button>
         </div>}
       </div>
     </dialog>

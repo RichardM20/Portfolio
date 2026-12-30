@@ -1,13 +1,16 @@
-.stack h3 { margin: 1.5rem 0 .6rem; font-size: 1.16rem; font-weight: 650; }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); margin-top: 2rem; }
-.about-lead { max-width: 20ch; font-size: clamp(1.65rem, 2.8vw, 2.45rem); line-height: 1.15; font-weight: 550; letter-spacing: -.045em; margin-bottom: 1rem; }
-.experience { margin-top: 1rem; color: var(--secondary-ink); }
-.experience strong { color: var(--ink); font-weight: 650; }
-.stack h3 { margin: 0 0 .85rem; }
-.stack dl > div { display: grid; grid-template-columns: minmax(6rem, .62fr) 1.38fr; gap: .9rem; padding: .8rem 0; border-top: 1px solid var(--line); }
-.stack dt { font-weight: 590; }
-.stack dd { color: var(--secondary-ink); }
+.about-grid { display: grid; gap: 2.5rem; align-items: start; }
+.about-copy { display: grid; gap: 1rem; }
+.about-copy .eyebrow { margin-bottom: -.5rem; }
+.about-stat { display: grid; justify-self: start; gap: .25rem; min-width: min(14rem, 100%); margin-top: .5rem; padding: 1.5rem; }
+.about-stat strong { color: var(--action); font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.about-stat span { color: var(--secondary-ink); font-size: .875rem; }
+.skills-title { margin-bottom: 1rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.skill-steps { position: relative; display: grid; gap: 1rem; list-style: none; }
+.skill-step { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+.skill-step:not(:last-child)::before { content: ""; position: absolute; top: 3.5rem; bottom: -2rem; left: 2.25rem; z-index: 1; width: 2px; margin-left: -1px; background: var(--line); }
+.skill-dot { position: relative; z-index: 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--action); color: var(--on-action); }
+.skill-step h4 { margin: .4375rem 0 .625rem; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.45; }
 
-@media (max-width: 640px) {
-  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }

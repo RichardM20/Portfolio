@@ -37,3 +37,13 @@ La rama de entrega es `v3-design` en `RichardM20/Portfolio`. El directorio `dist
 ## Verificación en producción
 
 Netlify publicó el commit `0e5516d` de `v3-design` el 1 de diciembre de 2026 a la 1:52 a. m. de Bogotá. El despliegue `6b0e6e7a682fa576f2bcc5b4` figura como `ready` en producción. La portada de [rick-personal-portfolio.netlify.app](https://rick-personal-portfolio.netlify.app/) respondió con HTTP 200. El JavaScript y el CSS publicados coincidieron byte por byte con la compilación local. La función devolvió 16 proyectos y sirvió la imagen de uno de ellos en formato WebP.
+
+## Reorganización y diseño de Stitch del 30 de diciembre de 2026
+
+Este apartado sustituye la descripción visual anterior. El diseño parte de la pantalla «Portafolio Desarrollador Full Stack» de Stitch, con los textos y enlaces de la v3. Usa Sora en títulos, Instrument Sans en texto y Space Mono en etiquetas, alojadas en `public/fonts`. Los colores viven como variables en `src/styles/base.css` y las piezas compartidas con el panel privado, en `src/styles/components.css`. La paleta oscura es propia, porque la de Stitch era verde y no correspondía a la pantalla.
+
+El retrato es un círculo con las redes debajo. Se retiraron la silueta animada, el acople del retrato al encabezado en móvil y `framer-motion`. Los proyectos forman un carril de cartas y el detalle permite pasar de un caso a otro. Las herramientas usan el patrón de pasos de Stitch.
+
+Los bloques de Stitch sobre experiencia por pasos, paquetes de pub.dev y formulario de contacto quedaron fuera: la v3 no tiene textos para ellos y el formulario no enviaba nada.
+
+El perfil se obtiene en una sola consulta y tolera campos ausentes.

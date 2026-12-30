@@ -15,6 +15,11 @@ export function projectSummary(project: Project, language: Language) {
   return project.description?.[language] || project.description?.es;
 }
 
+export function projectHighlights(project: Project) {
+  if (project.title === "SGS AZA") return ["Flutter", "Riverpod", "AWS Lambda"];
+  return project.tech?.slice(0, 3) ?? [];
+}
+
 export function projectDate(project: Project, language: Language) {
   const date = new Date(project.date);
   if (Number.isNaN(date.getTime())) return "";

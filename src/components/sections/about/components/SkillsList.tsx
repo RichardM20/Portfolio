@@ -1,18 +1,28 @@
+import { Code2, Server, Smartphone, Wrench } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { skillGroups } from "@/lib/config/skills";
 
-const groups = [
-  { key: "mobile", tools: "Flutter, Dart, Riverpod, BLoC" },
-  { key: "web", tools: "React, TypeScript, JavaScript, Tailwind CSS, Sass" },
-  { key: "backend", tools: "Node.js, Express, PostgreSQL, MongoDB, Firebase, AWS" },
-  { key: "tools", tools: "Git, GitHub, Figma, Google Play, App Store" },
-] as const;
+const icons = { mobile: Smartphone, web: Code2, backend: Server, tools: Wrench };
 
 export function SkillsList() {
   const { copy } = useLanguage();
   return (
-    <div className="stack">
-      <h3>{copy.about.stack}</h3>
-      <dl>{groups.map(group => <div key={group.key}><dt>{copy.about[group.key]}</dt><dd>{group.tools}</dd></div>)}</dl>
+    <div>
+      <h3 className="skills-title">{copy.about.stack}</h3>
+      <ul className="skill-steps">
+        {skillGroups.map(({ key, tools }) => {
+          const Icon = icons[key];
+          return (
+            <li key={key} className="panel skill-step">
+              <span className="skill-dot" aria-hidden="true"><Icon size={18}/></span>
+              <div>
+                <h4>{copy.about[key]}</h4>
+                <ul className="tags">{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

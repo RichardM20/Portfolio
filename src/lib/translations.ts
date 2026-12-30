@@ -10,7 +10,7 @@ export const translations = {
     },
     projects: {
       title: "Proyectos", selected: "Selección", business: "Profesionales", personal: "Personales",
-      case: "Ver caso", demo: "Visitar sitio", code: "Ver código", close: "Cerrar caso",
+      case: "Ver caso", demo: "Visitar sitio", code: "Ver código", close: "Cerrar caso", previous: "Anterior", next: "Siguiente",
       details: "Mi contribución", tech: "Tecnologías", loading: "Cargando proyectos…",
       retry: "Reintentar", error: "No se pudo cargar el catálogo.", empty: "Aún no hay proyectos en esta categoría.",
       portal: "Portal de clientes", azaSummary: "Desarrollé módulos web y móviles en Flutter e integré sus interfaces con APIs REST en AWS Lambda.",
@@ -28,7 +28,7 @@ export const translations = {
     },
     projects: {
       title: "Projects", selected: "Selected", business: "Professional", personal: "Personal",
-      case: "View case", demo: "Visit site", code: "View code", close: "Close case",
+      case: "View case", demo: "Visit site", code: "View code", close: "Close case", previous: "Previous", next: "Next",
       details: "My contribution", tech: "Technologies", loading: "Loading projects…",
       retry: "Try again", error: "The project catalog could not be loaded.", empty: "There are no projects in this category yet.",
       portal: "Client portal", azaSummary: "I built web and mobile modules in Flutter and connected their interfaces to REST APIs running on AWS Lambda.",

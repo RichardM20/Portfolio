@@ -21,7 +21,7 @@ function Portfolio() {
     <div id="inicio">
       <Header />
       <main id="main" tabIndex={-1}>
-        <HeroSection profile={profile?.personalInfo} />
+        <HeroSection profile={profile?.personalInfo} links={profile?.socialLinks} />
         <ProjectsSection />
         <AboutSection experience={profile?.personalInfo.experience} />
       </main>

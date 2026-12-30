@@ -9,7 +9,7 @@ export const translations = {
       projects: "Ver proyectos", downloadCV: "Descargar CV", location: "Colombia",
     },
     projects: {
-      title: "Proyectos", selected: "Selección", business: "Profesionales", personal: "Personales",
+      title: "Proyectos", business: "Profesionales", personal: "Personales",
       case: "Ver caso", demo: "Visitar sitio", code: "Ver código", close: "Cerrar caso", previous: "Anterior", next: "Siguiente",
       details: "Mi contribución", tech: "Tecnologías", loading: "Cargando proyectos…",
       retry: "Reintentar", error: "No se pudo cargar el catálogo.", empty: "Aún no hay proyectos en esta categoría.",
@@ -29,7 +29,7 @@ export const translations = {
       projects: "View projects", downloadCV: "Download CV", location: "Colombia",
     },
     projects: {
-      title: "Projects", selected: "Selected", business: "Professional", personal: "Personal",
+      title: "Projects", business: "Professional", personal: "Personal",
       case: "View case", demo: "Visit site", code: "View code", close: "Close case", previous: "Previous", next: "Next",
       details: "My contribution", tech: "Technologies", loading: "Loading projects…",
       retry: "Try again", error: "The project catalog could not be loaded.", empty: "There are no projects in this category yet.",

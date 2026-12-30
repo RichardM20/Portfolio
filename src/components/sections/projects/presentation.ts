@@ -1,8 +1,5 @@
-import selectedData from "@/lib/config/selected-projects.json";
 import type { Project, Language } from "@/lib/types";
 import { translations } from "@/lib/translations";
-
-export const selectedProjects: Project[] = selectedData;
 
 export function projectTitle(project: Project, language: Language) {
   return project.title === "Clients portal" ? translations[language].projects.portal : project.title;

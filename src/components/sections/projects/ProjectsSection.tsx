@@ -4,15 +4,14 @@ import { useProjects } from "@/hooks/useProjects";
 import { ProjectCard } from "./components/ProjectCard";
 import { ProjectDetail } from "./components/ProjectDetail";
 import { useCaseExpansion } from "./components/useCaseExpansion";
-import { selectedProjects } from "./presentation";
 
-const filters = ["selected", "business", "personal"] as const;
+const filters = ["business", "personal"] as const;
 type Filter = typeof filters[number];
 
 export function ProjectsSection() {
   const { copy } = useLanguage();
   const { projects: catalog, loadProjects, isLoading, error } = useProjects();
-  const [filter, setFilter] = useState<Filter>("selected");
+  const [filter, setFilter] = useState<Filter>("business");
   const { deck, active, open, close, navigate } = useCaseExpansion();
   const section = useRef<HTMLElement>(null);
 
@@ -24,21 +23,14 @@ export function ProjectsSection() {
         observer.disconnect();
         loadProjects();
       }
-    }, { rootMargin: "160px" });
+    }, { rootMargin: "600px" });
     observer.observe(node);
     return () => observer.disconnect();
   }, [loadProjects]);
 
-  const projects = useMemo(() => {
-    if (filter === "selected") {
-      return selectedProjects.map(snapshot =>
-        catalog.find(item => item.title === snapshot.title && item.to === snapshot.to) || snapshot
-      );
-    }
-    return catalog.filter(item => item.featured && item.title !== "Portafolio Web" &&
-      (filter === "personal" ? item.to === "Personal" : item.to !== "Personal"))
-      .sort((a, b) => b.date.localeCompare(a.date));
-  }, [catalog, filter]);
+  const projects = useMemo(() => catalog.filter(item => item.featured && item.title !== "Portafolio Web" &&
+    (filter === "personal" ? item.to === "Personal" : item.to !== "Personal"))
+    .sort((a, b) => b.date.localeCompare(a.date)), [catalog, filter]);
 
   return (
     <section ref={section} className="projects section-space" id="proyectos" aria-labelledby="projects-title">

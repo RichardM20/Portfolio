@@ -4,7 +4,7 @@
 
 El portafolio de Richard Morales utiliza React, TypeScript y Vite. El rediseño se trabajó en la rama local `v3-design`. Netlify usa `npm run build` y publica el directorio `dist`. La vista local de esta sesión se levantó en `http://127.0.0.1:5174/`.
 
-La portada presenta la especialidad en Flutter y full stack, seguida de accesos a proyectos, CV y correo. La selección inicial muestra SGS AZA y el portal de clientes de Betterfly. Los filtros profesionales y personales consultan el catálogo existente de Firebase. Cada caso reúne la contribución, las tecnologías y los enlaces disponibles. Las secciones siguientes cubren el perfil, las herramientas y el contacto.
+La portada presenta la especialidad en Flutter y full stack, seguida de accesos a proyectos, CV y correo. La sección de proyectos abre en los profesionales y permite cambiar a los personales. Ambos filtros consultan el catálogo existente de Firebase. Cada caso reúne la contribución, las tecnologías y los enlaces disponibles. Las secciones siguientes cubren el perfil, las herramientas y el contacto.
 
 La interfaz usa Instrument Sans variable alojada en el repositorio. El tema claro combina gris hielo, azul pizarra y cian profundo. El oscuro combina azul noche y cian suave. El retrato conserva la fotografía del perfil y emplea un recorte SVG. En móvil empieza junto al nombre, se convierte en un círculo al bajar y permanece junto al logo hasta volver a la portada. Con movimiento reducido cambia directamente entre ambas formas. En escritorio conserva su composición amplia. El encabezado tiene controles translúcidos y se eliminó el indicador de progreso.
 

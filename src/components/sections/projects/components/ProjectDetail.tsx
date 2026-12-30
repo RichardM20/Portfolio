@@ -1,30 +1,18 @@
-import { useEffect, useRef } from "react";
 import { ExternalLink, Github, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useModalDialog } from "@/hooks/useModalDialog";
 import type { Project } from "@/lib/types";
 import { externalLink, projectDate, projectSummary, projectTitle } from "../presentation";
 
 export function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
   const { copy, language } = useLanguage();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useModalDialog(onClose);
   const image = project.image;
   const demo = externalLink(project.demo);
   const github = externalLink(project.github);
 
-  useEffect(() => {
-    const node = dialog.current;
-    const previous = document.body.style.overflow;
-    node?.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      node?.close();
-      document.body.style.overflow = previous;
-    };
-  }, []);
-
   return (
-    <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onCancel={onClose}
-      onClick={event => { if (event.target === dialog.current) onClose(); }}>
+    <dialog {...dialog} className="case-dialog" aria-labelledby="case-title">
       <div className="dialog-inner">
         <div className="dialog-top"><span>{project.to} · {projectDate(project, language)}</span>
           <button autoFocus className="icon-control" aria-label={copy.projects.close} onClick={onClose}><X size={18}/></button>

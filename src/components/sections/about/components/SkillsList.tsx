@@ -7,7 +7,7 @@ const groups = [
   { key: "tools", tools: "Git, GitHub, Figma, Google Play, App Store" },
 ] as const;
 
-export function SkillsSection() {
+export function SkillsList() {
   const { copy } = useLanguage();
   return (
     <div className="stack">

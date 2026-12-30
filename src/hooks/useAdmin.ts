@@ -23,8 +23,17 @@ export function useAdmin() {
   const [draft, setDraft] = useState<DraftProject | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const handleFailure = useCallback((err: unknown, fallback: string) => {
+    if (err instanceof UnauthorizedError) {
+      setAuthState("guest");
+      setProjects([]);
+      setDraft(null);
+      return;
+    }
+    setStatus({ type: "error", text: err instanceof Error ? err.message : fallback });
+  }, []);
+
   const syncProjects = useCallback(async () => {
-    setAuthState("checking");
     try {
       const data = await fetchAdminProjects();
       setProjects(data.projects);
@@ -32,36 +41,14 @@ export function useAdmin() {
       setEmail(data.email);
       setAuthState("ready");
     } catch (err) {
-      if (err instanceof UnauthorizedError) {
-        setAuthState("guest");
-        setProjects([]);
-      } else {
-        setAuthState("ready");
-        setStatus({ type: "error", text: err instanceof Error ? err.message : "Error cargando datos" });
-      }
+      setAuthState("ready");
+      handleFailure(err, "Error cargando datos");
     }
-  }, []);
+  }, [handleFailure]);
 
   useEffect(() => {
-    let active = true;
-    fetchAdminProjects()
-      .then(data => {
-        if (!active) return;
-        setProjects(data.projects);
-        setCv(data.cv || emptyCv);
-        setEmail(data.email);
-        setAuthState("ready");
-      })
-      .catch(err => {
-        if (!active) return;
-        if (err instanceof UnauthorizedError) setAuthState("guest");
-        else {
-          setAuthState("ready");
-          setStatus({ type: "error", text: err instanceof Error ? err.message : "Error cargando datos" });
-        }
-      });
-    return () => { active = false; };
-  }, []);
+    void Promise.resolve().then(syncProjects);
+  }, [syncProjects]);
 
   const logout = useCallback(async () => {
     await logoutAdmin().catch(() => {});
@@ -80,12 +67,11 @@ export function useAdmin() {
       setStatus({ type: "ok", text: "Proyecto guardado correctamente." });
       await syncProjects();
     } catch (err) {
-      if (err instanceof UnauthorizedError) setAuthState("guest");
-      else setStatus({ type: "error", text: err instanceof Error ? err.message : "Error guardando." });
+      handleFailure(err, "Error guardando.");
     } finally {
       setSaving(false);
     }
-  }, [syncProjects]);
+  }, [syncProjects, handleFailure]);
 
   const saveCv = useCallback(async (patch: CvPatch) => {
     setSaving(true);
@@ -96,13 +82,12 @@ export function useAdmin() {
       setStatus({ type: "ok", text: "CV actualizado correctamente." });
       return true;
     } catch (err) {
-      if (err instanceof UnauthorizedError) setAuthState("guest");
-      else setStatus({ type: "error", text: err instanceof Error ? err.message : "Error actualizando CV." });
+      handleFailure(err, "Error actualizando CV.");
       return false;
     } finally {
       setSaving(false);
     }
-  }, []);
+  }, [handleFailure]);
 
   const remove = useCallback(async (project: Project) => {
     if (!window.confirm(`¿Eliminar "${project.title}"?`)) return;
@@ -112,9 +97,18 @@ export function useAdmin() {
       setProjects(prev => prev.filter(p => p.id !== project.id));
       setStatus({ type: "ok", text: `"${project.title}" eliminado.` });
     } catch (err) {
-      if (err instanceof UnauthorizedError) setAuthState("guest");
-      else setStatus({ type: "error", text: err instanceof Error ? err.message : "Error eliminando." });
+      handleFailure(err, "Error eliminando.");
     }
+  }, [handleFailure]);
+
+  const openDraft = useCallback((next: DraftProject) => {
+    setStatus(null);
+    setDraft(next);
+  }, []);
+
+  const closeDraft = useCallback(() => {
+    setStatus(null);
+    setDraft(null);
   }, []);
 
   const visibleProjects = useMemo(() => {
@@ -137,7 +131,8 @@ export function useAdmin() {
     clearStatus: () => setStatus(null),
     showError: (text: string) => setStatus({ type: "error", text }),
     draft,
-    setDraft,
+    openDraft,
+    closeDraft,
     saving,
     syncProjects,
     save,

@@ -6,6 +6,7 @@ import { LoginForm } from "./components/LoginForm";
 import { ProjectFormModal } from "./components/ProjectFormModal";
 import { ProjectGrid } from "./components/ProjectGrid";
 import { emptyDraft, toDraft } from "./draft";
+import "@/styles/admin.css";
 
 export default function AdminPanel() {
   const admin = useAdmin();
@@ -40,7 +41,7 @@ export default function AdminPanel() {
           </div>
           <div className="admin-header-actions">
             {admin.section === "projects" && (
-              <button onClick={() => admin.setDraft(emptyDraft())} className="button primary">
+              <button onClick={() => admin.openDraft(emptyDraft())} className="button primary">
                 <Plus size={16} /> Nuevo proyecto
               </button>
             )}
@@ -52,7 +53,7 @@ export default function AdminPanel() {
       </header>
 
       <main className="wrap admin-main">
-        {admin.status && (
+        {admin.status && !admin.draft && (
           <div className={`admin-banner ${admin.status.type}`} role="status">
             <span>{admin.status.text}</span>
             <button onClick={admin.clearStatus} aria-label="Cerrar aviso"><X size={16} /></button>
@@ -76,7 +77,7 @@ export default function AdminPanel() {
             totalCount={admin.projects.length}
             filter={admin.filter}
             onFilterChange={admin.setFilter}
-            onEdit={project => admin.setDraft(toDraft(project))}
+            onEdit={project => admin.openDraft(toDraft(project))}
             onDelete={admin.remove}
           />
         ) : (
@@ -89,7 +90,8 @@ export default function AdminPanel() {
           key={admin.draft.id || "new"}
           initial={admin.draft}
           saving={admin.saving}
-          onClose={() => admin.setDraft(null)}
+          error={admin.status?.type === "error" ? admin.status.text : ""}
+          onClose={admin.closeDraft}
           onSubmit={admin.save}
           onError={admin.showError}
         />

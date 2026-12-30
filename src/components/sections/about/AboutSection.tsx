@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { SkillsSection } from "./skills/SkillsSection";
+import { SkillsList } from "./components/SkillsList";
 
 export function AboutSection({ experience }: { experience?: number }) {
   const { copy } = useLanguage();
@@ -18,13 +18,13 @@ export function AboutSection({ experience }: { experience?: number }) {
           <div>
             <p className="about-lead">{copy.about.lead}</p>
             <p className="body-text">{copy.about.bio}</p>
-            {experience && (
+            {!!experience && (
               <p className="experience">
                 <strong>{experience}</strong> {copy.about.experience}
               </p>
             )}
           </div>
-          <SkillsSection />
+          <SkillsList />
         </div>
       </div>
     </section>

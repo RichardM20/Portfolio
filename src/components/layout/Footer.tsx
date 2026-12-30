@@ -1,9 +1,9 @@
 import { ArrowUp, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactEmail } from "@/lib/config/personal";
-import type { PersonalInfo, SocialLinks } from "@/lib/types";
+import type { SocialLinks } from "@/lib/types";
 
-export function Footer({ profile, links }: { profile: PersonalInfo | null; links: SocialLinks | null }) {
+export function Footer({ name, links }: { name?: string; links?: SocialLinks }) {
   const { copy } = useLanguage();
   return (
     <footer id="contacto" className="contact section-space">
@@ -19,7 +19,7 @@ export function Footer({ profile, links }: { profile: PersonalInfo | null; links
             </div>
           </div>
         </div>
-        <div className="colophon"><span>© {new Date().getFullYear()} {profile?.name || "Richard Morales"}</span>
+        <div className="colophon"><span>© {new Date().getFullYear()} {name || "Richard Morales"}</span>
           <a href="#inicio">{copy.contact.back} <ArrowUp size={15}/></a>
         </div>
       </div>

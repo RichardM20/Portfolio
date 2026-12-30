@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { LanguageContext } from "./LanguageContext";
-import { translations, type Language } from "@/lib/translations";
+import { translations } from "@/lib/translations";
+import type { Language } from "@/lib/types";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() =>

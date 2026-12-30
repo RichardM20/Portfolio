@@ -4,7 +4,7 @@ import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { HeroSection } from "./components/sections/hero/HeroSection";
 import { ProjectsSection } from "./components/sections/projects/ProjectsSection";
-import { AboutSection } from "./components/sections/AboutSection";
+import { AboutSection } from "./components/sections/about/AboutSection";
 import { LanguageProvider } from "./contexts/LanguageProvider";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 import { useProfile } from "./hooks/useProfile";
@@ -16,16 +16,16 @@ function isAdminEntry() {
 }
 
 function Portfolio() {
-  const { personalInfo, socialLinks, stats } = useProfile();
+  const profile = useProfile();
   return (
     <div id="inicio">
       <Header />
       <main id="main" tabIndex={-1}>
-        <HeroSection profile={personalInfo} />
+        <HeroSection profile={profile?.personalInfo} />
         <ProjectsSection />
-        <AboutSection experience={personalInfo?.experience || stats?.experience} />
+        <AboutSection experience={profile?.personalInfo.experience} />
       </main>
-      <Footer profile={personalInfo} links={socialLinks} />
+      <Footer name={profile?.personalInfo.name} links={profile?.socialLinks} />
     </div>
   );
 }

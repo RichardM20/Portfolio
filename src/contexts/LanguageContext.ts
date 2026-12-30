@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
-import type { translations, Language } from "@/lib/translations";
+import type { translations } from "@/lib/translations";
+import type { Language } from "@/lib/types";
 
 interface LanguageContextType {
   language: Language;

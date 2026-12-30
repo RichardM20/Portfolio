@@ -1,37 +1,29 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Check, Plus, Trash2, Upload, X } from "lucide-react";
+import { useModalDialog } from "@/hooks/useModalDialog";
 import { compressImageToWebp } from "@/lib/image";
 import type { DraftProject, ProjectKind } from "@/lib/types/admin";
 
 interface ProjectFormModalProps {
   initial: DraftProject;
   saving: boolean;
+  error: string;
   onClose: () => void;
   onSubmit: (draft: DraftProject) => void;
   onError: (message: string) => void;
 }
 
-export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }: ProjectFormModalProps) {
+export function ProjectFormModal({ initial, saving, error, onClose, onSubmit, onError }: ProjectFormModalProps) {
   const [draft, setDraft] = useState<DraftProject>(initial);
   const [processingImg, setProcessingImg] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const node = dialogRef.current;
-    const prevOverflow = document.body.style.overflow;
-    node?.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      node?.close();
-      document.body.style.overflow = prevOverflow;
-    };
-  }, []);
+  const dialog = useModalDialog(onClose);
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       onError("Selecciona un archivo de imagen válido.");
+      e.target.value = "";
       return;
     }
     setProcessingImg(true);
@@ -57,13 +49,7 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
   };
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="case-dialog"
-      aria-labelledby="admin-modal-title"
-      onCancel={onClose}
-      onClick={e => { if (e.target === dialogRef.current) onClose(); }}
-    >
+    <dialog {...dialog} className="case-dialog" aria-labelledby="admin-modal-title">
       <div className="dialog-inner">
         <div className="dialog-top">
           <span>{draft.id ? `Editando #${draft.id}` : "Nuevo proyecto"}</span>
@@ -229,6 +215,8 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
               </div>
             ))}
           </div>
+
+          {error && <p className="admin-error" role="alert">{error}</p>}
 
           <div className="admin-dialog-actions">
             <button type="button" onClick={onClose} className="button secondary">Cancelar</button>

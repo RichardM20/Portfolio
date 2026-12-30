@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactEmail } from "@/lib/config/personal";
 import type { PersonalInfo } from "@/lib/types";
-import cvEnglish from "@/assets/Canvas en_CV.pdf";
-import cvSpanish from "@/assets/Canvas es_CV.pdf";
-import { ProfileImage } from "./components/ProfileHero";
+import cvEnglish from "@/assets/cv-en.pdf";
+import cvSpanish from "@/assets/cv-es.pdf";
+import { ProfileImage } from "./components/ProfileImage";
 
 function useCvLink(value: string | undefined, backup: string) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -31,7 +31,7 @@ function useCvLink(value: string | undefined, backup: string) {
   return { ref, href };
 }
 
-export function HeroSection({ profile }: { profile: PersonalInfo | null }) {
+export function HeroSection({ profile }: { profile?: PersonalInfo }) {
   const { copy, language } = useLanguage();
   const name = profile?.name || "Richard Morales";
   const [first, ...rest] = name.trim().split(/\s+/);

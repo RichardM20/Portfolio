@@ -1,3 +1,5 @@
+import type { Language } from "@/lib/types";
+
 export const translations = {
   es: {
     nav: { projects: "Proyectos", about: "Sobre mí", contact: "Contacto", home: "Inicio", menu: "Menú", skip: "Saltar al contenido", light: "Usar tema claro", dark: "Usar tema oscuro" },
@@ -35,6 +37,4 @@ export const translations = {
     about: { title: "About me", lead: "I work across mobile and web development.", bio: "I’m a software developer based in Colombia. I’ve built e-commerce apps, client portals and business management tools. I enjoy building reusable interfaces and writing the tests that keep them dependable as they grow.", experience: "years of experience", stack: "Tools I work with", mobile: "Mobile", web: "Web", backend: "Backend & data", tools: "Design & delivery" },
     contact: { title: "Let’s talk.", lead: "Have a mobile or web development opportunity?", email: "Send an email", back: "Back to top" },
   },
-};
-
-export type Language = keyof typeof translations;
+} satisfies Record<Language, unknown>;

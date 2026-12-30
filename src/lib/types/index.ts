@@ -1,20 +1,20 @@
 export interface PersonalInfo {
-  name: string
-  title: string
-  email: string
-  phone: string
-  location: string
-  experience: number
-  profileImage: string
-  cvUrl: string,
-  cvEnUrl:string,
+  name?: string
+  experience?: number
+  profileImage?: string
+  cvUrl?: string
+  cvEnUrl?: string
 }
 
 export interface SocialLinks {
-  linkedin: string
-  github: string
-  whatsapp: string
-  portfolio?: string
+  linkedin?: string
+  github?: string
+  whatsapp?: string
+}
+
+export interface Profile {
+  personalInfo: PersonalInfo
+  socialLinks: SocialLinks
 }
 
 export interface ProjectDescription {
@@ -36,34 +36,4 @@ export interface Project {
   details: ProjectDescription[];
 }
 
-export interface Skill {
-  name: string
-  category: SkillCategory
-  proficiency?: number
-}
-
-export interface SkillCategory {
-  id: string
-  name: string
-  color: string
-}
-
-export interface Stats {
-  experience: number
-  projects: number
-  technologies: number
-}
-
 export type Language = "es" | "en"
-
-export interface AnimationConfig {
-  duration: number
-  delay?: number
-  ease?: string
-}
-
-export interface ThemeConfig {
-  isDark: boolean
-  primaryColor: string
-  secondaryColor: string
-}

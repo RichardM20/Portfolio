@@ -3,6 +3,7 @@ import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { HeroSection } from "./components/sections/hero/HeroSection";
+import { ExperienceSection } from "./components/sections/experience/ExperienceSection";
 import { ProjectsSection } from "./components/sections/projects/ProjectsSection";
 import { AboutSection } from "./components/sections/about/AboutSection";
 import { LanguageProvider } from "./contexts/LanguageProvider";
@@ -22,8 +23,9 @@ function Portfolio() {
       <Header />
       <main id="main" tabIndex={-1}>
         <HeroSection profile={profile?.personalInfo} links={profile?.socialLinks} />
+        <ExperienceSection years={profile?.personalInfo.experience} />
         <ProjectsSection />
-        <AboutSection experience={profile?.personalInfo.experience} />
+        <AboutSection />
       </main>
       <Footer name={profile?.personalInfo.name} links={profile?.socialLinks} />
     </div>

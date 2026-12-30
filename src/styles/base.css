@@ -27,10 +27,11 @@
   --secondary-ink: #334155;
   --line: #cbd5e1;
   --action: #4338ca;
-  --action-hover: #4f46e5;
   --action-soft: #eef2ff;
   --action-soft-hover: #e0e7ff;
-  --on-action: #fff;
+  --fill: #4338ca;
+  --fill-hover: #4f46e5;
+  --on-fill: #fff;
   --dot: #0e7490;
   --dot-soft: #ecfeff;
   --danger: #ba1a1a;
@@ -48,29 +49,30 @@
 }
 :root.dark {
   color-scheme: dark;
-  --page: #0b1120;
-  --soft: #111a2e;
-  --surface: #172036;
-  --neutral: #26324c;
-  --ink: #f1f5f9;
-  --secondary-ink: #b6c2d4;
-  --line: #2c3954;
+  --page: #0f172a;
+  --soft: #0b1120;
+  --surface: #1e293b;
+  --neutral: #334155;
+  --ink: #f8fafc;
+  --secondary-ink: #cbd5e1;
+  --line: #334155;
   --action: #a5b4fc;
-  --action-hover: #c7d2fe;
-  --action-soft: #232a55;
-  --action-soft-hover: #2d366b;
-  --on-action: #1e1b4b;
+  --action-soft: #1e1b4b;
+  --action-soft-hover: #312e81;
+  --fill: #4f46e5;
+  --fill-hover: #4338ca;
+  --on-fill: #fff;
   --dot: #67e8f9;
-  --dot-soft: #123543;
+  --dot-soft: #164e63;
   --danger: #ffb4ab;
   --shadow-sm: 0 1px 3px rgb(0 0 0 / .3);
   --shadow: 0 6px 16px -2px rgb(0 0 0 / .4);
-  --shadow-lg: 0 26px 48px -12px rgb(0 0 0 / .6), 0 12px 26px -6px rgb(99 102 241 / .25);
+  --shadow-lg: 0 26px 48px -12px rgb(0 0 0 / .6), 0 12px 26px -6px rgb(79 70 229 / .3);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-::selection { background: var(--action); color: var(--on-action); }
+::selection { background: var(--fill); color: var(--on-fill); }
 a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { cursor: pointer; }
 button, input { font: inherit; }

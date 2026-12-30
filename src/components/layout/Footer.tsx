@@ -12,8 +12,7 @@ export function Footer({ name, links }: { name?: string; links?: SocialLinks }) 
         <div className="wrap">
           <div className="contact-panel">
             <div className="contact-copy">
-              <h2 id="contact-title" className="section-title">{copy.contact.title}</h2>
-              <p className="body-text">{copy.contact.lead}</p>
+              <h2 id="contact-title" className="section-title">{copy.contact.lead}</h2>
             </div>
             <div className="contact-links">
               <a className="button primary" href={`mailto:${contactEmail}`}><Mail size={18} aria-hidden="true"/>{contactEmail}</a>

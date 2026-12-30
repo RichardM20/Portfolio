@@ -1,20 +1,19 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeContext } from "./ThemeContext";
 
+const storageKey = "theme-choice";
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const [isDark, setIsDark] = useState(() => localStorage.getItem(storageKey) === "dark");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
-    localStorage.setItem("theme", isDark ? "dark" : "light");
   }, [isDark]);
 
-  return (
-    <ThemeContext.Provider value={{ isDark, toggleTheme: () => setIsDark(value => !value) }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  function toggleTheme() {
+    localStorage.setItem(storageKey, isDark ? "light" : "dark");
+    setIsDark(!isDark);
+  }
+
+  return <ThemeContext.Provider value={{ isDark, toggleTheme }}>{children}</ThemeContext.Provider>;
 }

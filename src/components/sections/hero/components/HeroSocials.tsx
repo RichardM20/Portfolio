@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Package } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactEmail } from "@/lib/config/personal";
 import { socialItems } from "@/lib/social";
@@ -6,16 +6,21 @@ import type { SocialLinks } from "@/lib/types";
 
 export function HeroSocials({ links }: { links?: SocialLinks }) {
   const { copy } = useLanguage();
+  const [github, linkedin, ...others] = socialItems(links).map(item => ({ ...item, external: true }));
+  const items = [
+    github,
+    linkedin,
+    { label: "pub.dev", href: "#opensource", Icon: Package, external: false },
+    ...others,
+    { label: copy.contact.email, href: `mailto:${contactEmail}`, Icon: Mail, external: false },
+  ];
   return (
     <ul className="hero-socials">
-      {socialItems(links).map(({ label, href, Icon }) => (
-        <li key={label}>
-          <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}><Icon size={20} aria-hidden="true"/></a>
+      {items.map(({ label, href, Icon, external }) => (
+        <li key={href}>
+          <a href={href} aria-label={label} title={label} {...(external && { target: "_blank", rel: "noreferrer" })}><Icon size={20} aria-hidden="true"/></a>
         </li>
       ))}
-      <li>
-        <a className="is-primary" href={`mailto:${contactEmail}`} aria-label={copy.contact.email} title={copy.contact.email}><Mail size={20} aria-hidden="true"/></a>
-      </li>
     </ul>
   );
 }

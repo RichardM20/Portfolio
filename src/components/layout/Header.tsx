@@ -40,8 +40,10 @@ export function Header() {
           <span className="wordmark-name">Richard Morales</span>
         </a>
         <nav id="main-nav" className="main-nav" data-open={open} aria-label={copy.nav.menu}>
+          <a href="#experiencia" onClick={() => setOpen(false)}>{copy.nav.experience}</a>
           <a href="#proyectos" onClick={() => setOpen(false)}>{copy.nav.projects}</a>
           <a href="#perfil" onClick={() => setOpen(false)}>{copy.nav.about}</a>
+          <a href="#opensource" onClick={() => setOpen(false)}>pub.dev</a>
           <a href="#contacto" onClick={() => setOpen(false)}>{copy.nav.contact}</a>
         </nav>
         <div className="header-controls">

@@ -1,5 +1,5 @@
 .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 4rem; border-radius: var(--radius); background: var(--action-soft); }
-.contact-copy { display: grid; gap: .5rem; max-width: 36rem; }
+.contact-copy { max-width: 32rem; }
 .contact-links { display: grid; justify-items: start; gap: .75rem; min-width: 0; }
 .contact-links .button { max-width: 100%; overflow-wrap: anywhere; }
 .socials { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }

@@ -24,15 +24,16 @@
 .medallion-location { position: absolute; z-index: 1; right: 0; bottom: 1.75rem; display: inline-flex; align-items: center; gap: .375rem; padding: .375rem .875rem; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); color: var(--ink); font-family: var(--font-label); font-size: .75rem; box-shadow: var(--shadow); }
 .medallion-location svg { color: var(--action); }
 
-.hero-socials { position: relative; z-index: 1; display: flex; gap: 1rem; margin-top: 1.75rem; list-style: none; }
-.hero-socials li { display: grid; justify-items: center; gap: .5rem; transform: translateY(.5rem); }
-.hero-socials li:first-child, .hero-socials li:last-child { transform: translateY(-.75rem); }
+.hero-socials { position: relative; z-index: 1; display: flex; gap: clamp(.5rem, 2.5vw, 1rem); margin-top: 1.75rem; list-style: none; }
+.hero-socials li { display: grid; justify-items: center; gap: .5rem; transform: translateY(-.25rem); }
+.hero-socials li:nth-child(3) { transform: translateY(.5rem); }
+.hero-socials li:first-child, .hero-socials li:last-child { transform: translateY(-1rem); }
 .hero-socials li::after { content: ""; width: 1.625rem; height: .3125rem; border-radius: 50%; background: var(--action); opacity: .35; filter: blur(2px); }
 .hero-socials a { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); animation: social-float 3.6s ease-in-out infinite; transition: color .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), scale .18s var(--ease); }
 .hero-socials a:hover { scale: 1.12; border-color: var(--action); background: var(--action-soft); color: var(--action); }
 .hero-socials a::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 22%, rgb(67 56 202 / .22) 42%, rgb(15 23 42 / .28) 50%, rgb(67 56 202 / .22) 58%, transparent 78%); transform: translateX(-115%); animation: social-sweep 3.6s ease-in-out infinite alternate; pointer-events: none; }
-.hero-socials .is-primary { border-color: transparent; background: var(--action); color: var(--on-action); }
-.hero-socials .is-primary:hover { background: var(--action-hover); color: var(--on-action); }
+.hero-socials li:nth-child(3) a { border-color: transparent; background: var(--fill); color: var(--on-fill); }
+.hero-socials li:nth-child(3) a:hover { background: var(--fill-hover); color: var(--on-fill); }
 .hero-socials li:nth-child(2) a, .hero-socials li:nth-child(2) a::after { animation-delay: .35s; }
 .hero-socials li:nth-child(3) a, .hero-socials li:nth-child(3) a::after { animation-delay: .7s; }
 .hero-socials li:nth-child(4) a, .hero-socials li:nth-child(4) a::after { animation-delay: 1.05s; }

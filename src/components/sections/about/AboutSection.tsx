@@ -1,7 +1,8 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { OpenSource } from "./components/OpenSource";
 import { SkillsList } from "./components/SkillsList";
 
-export function AboutSection({ experience }: { experience?: number }) {
+export function AboutSection() {
   const { copy } = useLanguage();
   return (
     <section id="perfil" className="section-space section-soft" aria-labelledby="about-title">
@@ -10,14 +11,10 @@ export function AboutSection({ experience }: { experience?: number }) {
           <p className="eyebrow">{copy.about.title}</p>
           <h2 className="section-title" id="about-title">{copy.about.lead}</h2>
           <p className="body-text">{copy.about.bio}</p>
-          {!!experience && (
-            <p className="panel about-stat">
-              <strong>{experience}</strong> <span>{copy.about.experience}</span>
-            </p>
-          )}
         </div>
         <SkillsList />
       </div>
+      <div className="wrap"><OpenSource /></div>
     </section>
   );
 }

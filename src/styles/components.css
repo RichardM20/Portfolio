@@ -12,8 +12,8 @@
 .button:hover { transform: translateY(-2px); }
 .button:active { transform: none; }
 .button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
-.button.primary { background: var(--action); color: var(--on-action); box-shadow: var(--shadow-sm); }
-.button.primary:hover { background: var(--action-hover); }
+.button.primary { background: var(--fill); color: var(--on-fill); box-shadow: var(--shadow-sm); }
+.button.primary:hover { background: var(--fill-hover); }
 .button.secondary { background: var(--action-soft); color: var(--action); }
 .button.secondary:hover { background: var(--action-soft-hover); }
 .icon-control { width: 2.5rem; height: 2.5rem; display: inline-grid; place-items: center; flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); transition: color .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease); }
@@ -28,7 +28,7 @@
 .filters { display: inline-flex; align-items: center; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 100px; background: var(--soft); box-shadow: var(--shadow-sm); }
 .filters button { min-height: 2.25rem; padding: .375rem 1rem; border-radius: 100px; color: var(--secondary-ink); font-size: .875rem; font-weight: 600; transition: color .18s var(--ease), background .18s var(--ease); }
 .filters button:hover { color: var(--action); }
-.filters button[aria-pressed=true] { background: var(--action); color: var(--on-action); }
+.filters button[aria-pressed=true] { background: var(--fill); color: var(--on-fill); }
 
 .case-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--secondary-ink); font-family: var(--font-label); font-size: .75rem; }
 .case-meta > span { color: var(--action); }

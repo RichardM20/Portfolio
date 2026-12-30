@@ -3,7 +3,7 @@
 .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--page); }
 .header-inner { min-height: 4.5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
 .wordmark { width: fit-content; display: inline-flex; align-items: center; gap: .5rem; border-radius: 100px; font-family: var(--font-display); font-weight: 600; }
-.wordmark-initials { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--action); color: var(--on-action); font-size: .875rem; line-height: 1; transition: transform .18s var(--ease); }
+.wordmark-initials { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--fill); color: var(--on-fill); font-size: .875rem; line-height: 1; transition: transform .18s var(--ease); }
 .wordmark:hover .wordmark-initials { transform: scale(1.05); }
 .wordmark-name { font-size: 1.125rem; white-space: nowrap; }
 .main-nav { display: flex; align-items: center; gap: 1.5rem; }
@@ -21,7 +21,7 @@
 @media (max-width: 1023px) {
   .header-contact { display: none; }
 }
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .header-inner { min-height: 4rem; display: flex; justify-content: space-between; }
   .mobile-toggle { display: inline-grid; }
   .main-nav { display: none; position: absolute; top: calc(100% + .5rem); left: var(--gutter); right: var(--gutter); padding: .5rem; border: 1px solid var(--line); border-radius: var(--radius-field); background: var(--surface); box-shadow: var(--shadow); }

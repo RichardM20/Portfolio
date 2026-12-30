@@ -1,7 +1,8 @@
-import { BookOpen, Code2 } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { Project } from "@/lib/types";
 import { projectDate, projectHighlights, projectSummary, projectTitle } from "../presentation";
+import { ProjectImage } from "./ProjectImage";
 
 export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const { copy, language } = useLanguage();
@@ -9,7 +10,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
   return (
     <li className="case-card">
       <div className="case-visual">
-        {project.image ? <img alt="" src={project.image} loading="lazy" decoding="async"/> : <Code2 size={40} aria-hidden="true"/>}
+        <ProjectImage src={project.image} alt=""/>
       </div>
       <div className="case-copy">
         <div className="case-meta">

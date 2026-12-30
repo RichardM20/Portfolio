@@ -1,9 +1,10 @@
 import type { MouseEvent } from "react";
-import { ChevronLeft, ChevronRight, Code2, ExternalLink, Github, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useModalDialog } from "@/hooks/useModalDialog";
 import type { Project } from "@/lib/types";
 import { externalLink, projectDate, projectSummary, projectTitle } from "../presentation";
+import { ProjectImage } from "./ProjectImage";
 
 interface ProjectDetailProps {
   projects: Project[];
@@ -34,7 +35,7 @@ export function ProjectDetail({ projects, index, onNavigate, onClose }: ProjectD
         <button className="icon-control" aria-label={copy.projects.close} onClick={onClose}><X size={18}/></button>
       </div>
       <div className="detail-banner" key={project.id}>
-        {project.image ? <img src={project.image} alt={title}/> : <Code2 size={56} aria-hidden="true"/>}
+        <ProjectImage src={project.image} alt={title}/>
       </div>
       <div className="dialog-inner detail-body">
         <div className="case-meta">

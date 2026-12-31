@@ -6,7 +6,7 @@ export const translations = {
     hero: {
       role: "Desarrollador de software", focus: "Flutter y full stack",
       description: "Construyo aplicaciones móviles con Flutter y productos web con React, desde la interfaz hasta la API.",
-      projects: "Ver proyectos", downloadCV: "Descargar CV", location: "Colombia",
+      projects: "Ver proyectos", downloadCV: "Descargar CV", goTo: "Ir a", location: "Colombia",
     },
     projects: {
       title: "Proyectos", business: "Profesionales", personal: "Personales",
@@ -25,7 +25,7 @@ export const translations = {
     hero: {
       role: "Software developer", focus: "Flutter & full stack",
       description: "I build mobile apps with Flutter and web products with React, from the interface to the API.",
-      projects: "View projects", downloadCV: "Download CV", location: "Colombia",
+      projects: "View projects", downloadCV: "Download CV", goTo: "Go to", location: "Colombia",
     },
     projects: {
       title: "Projects", business: "Professional", personal: "Personal",

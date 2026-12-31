@@ -25,10 +25,20 @@
 .medallion-location svg { color: var(--action); }
 
 .hero-socials { position: relative; z-index: 1; display: flex; gap: clamp(.5rem, 2.5vw, 1rem); margin-top: 1.75rem; list-style: none; }
-.hero-socials li { display: grid; justify-items: center; gap: .5rem; transform: translateY(.25rem); }
+.hero-socials li { position: relative; display: grid; justify-items: center; gap: .5rem; transform: translateY(.25rem); }
 .hero-socials li:first-child, .hero-socials li:last-child { transform: translateY(-1rem); }
 .hero-socials li::after { content: ""; width: 1.625rem; height: .3125rem; border-radius: 50%; background: var(--action); opacity: .35; filter: blur(2px); }
 .hero-socials a { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); animation: social-float 3.6s ease-in-out infinite; transition: color .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), scale .18s var(--ease); }
+.hero-socials li::after { transition: opacity .18s var(--ease); }
+.social-tip { position: absolute; z-index: -1; top: calc(100% + .125rem); left: 50%; padding: .375rem .75rem; border-radius: 100px; background: var(--fill); color: var(--on-fill); font-family: var(--font-label); font-size: .75rem; line-height: 1.4; white-space: nowrap; box-shadow: var(--shadow); opacity: 0; transform: translate(-50%, -2.5rem) scale(.3); pointer-events: none; transition: transform .32s var(--ease-enter), opacity .18s var(--ease); }
+.social-tip::before { content: ""; position: absolute; top: -.1875rem; left: calc(50% - .25rem); width: .5rem; height: .5rem; border-radius: 2px; background: inherit; transform: rotate(45deg); }
+.hero-socials li:has(:focus-visible) .social-tip { opacity: 1; transform: translate(-50%, 0); }
+.hero-socials li:has(:focus-visible)::after { opacity: 0; }
+@media (hover: hover) {
+  .hero-socials li:hover { z-index: 1; }
+  .hero-socials li:hover .social-tip { opacity: 1; transform: translate(-50%, 0); }
+  .hero-socials li:hover::after { opacity: 0; }
+}
 .hero-socials a:hover { scale: 1.12; border-color: var(--action); background: var(--action-soft); color: var(--action); }
 .hero-socials a::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 22%, rgb(67 56 202 / .22) 42%, rgb(15 23 42 / .28) 50%, rgb(67 56 202 / .22) 58%, transparent 78%); transform: translateX(-115%); animation: social-sweep 3.6s ease-in-out infinite alternate; pointer-events: none; }
 .hero-socials li:nth-child(2) a, .hero-socials li:nth-child(2) a::after { animation-delay: .35s; }

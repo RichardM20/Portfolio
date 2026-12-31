@@ -32,7 +32,7 @@ Se quitaron los comentarios redundantes del código y la configuración. La inst
 
 El 1 de diciembre de 2026, la auditoría de npm pasó de 26 vulnerabilidades conocidas, tres críticas, a cero para el árbol completo y para las dependencias de producción. Pasaron ESLint, las comprobaciones de TypeScript, las cinco pruebas y la compilación. En la vista local se verificaron las descargas de ambos CV y los seis proyectos del filtro profesional.
 
-La rama de entrega es `v3-design` en `RichardM20/Portfolio`. El directorio `dist/` lo genera Netlify durante la compilación y Git lo ignora.
+La rama de entrega y de producción es `main` en `RichardM20/Portfolio`. El directorio `dist/` lo genera Netlify durante la compilación y Git lo ignora.
 
 ## Verificación en producción
 

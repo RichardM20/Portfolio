@@ -1,37 +1,20 @@
-import type { PersonalInfo, SocialLinks, Stats } from '@/lib/types';
-import { FirebaseServices } from '@/services/firebase';
-import { useEffect, useState } from 'react';
-
-interface ProfileState {
-  personalInfo: PersonalInfo | null;
-  socialLinks: SocialLinks | null;
-  stats: Stats | null;
-  loading: boolean;
-  error: string | null;
-}
+import { useEffect, useState } from "react";
+import type { Profile } from "@/lib/types";
+import { fetchProfile } from "@/services/portfolio";
 
 export function useProfile() {
-  const [profile, setProfile] = useState<ProfileState>({
-    personalInfo: null,
-    socialLinks: null,
-    stats: null,
-    loading: true,
-    error: null,
-  });
+  const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      FirebaseServices.getProfile(),
-      FirebaseServices.getSocialLinks(),
-      FirebaseServices.getStats(),
-    ]).then(([personalInfo, socialLinks, stats]) => {
-      if (active) setProfile({ personalInfo, socialLinks, stats, loading: false, error: null });
-    }).catch(cause => {
-      const error = cause instanceof Error ? cause.message : 'Error al cargar el perfil';
-      if (active) setProfile(previous => ({ ...previous, loading: false, error }));
-    });
-    return () => { active = false; };
+    fetchProfile()
+      .then((data) => {
+        if (active) setProfile(data);
+      })
+      .catch((cause) => console.error("Error al cargar el perfil:", cause));
+    return () => {
+      active = false;
+    };
   }, []);
 
   return profile;

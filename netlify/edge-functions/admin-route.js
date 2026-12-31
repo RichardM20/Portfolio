@@ -10,7 +10,8 @@ function safeEqual(a, b) {
 }
 
 export default async function adminRoute(request, context) {
-  if (request.method !== "GET" && request.method !== "HEAD") return context.next();
+  if (request.method !== "GET" && request.method !== "HEAD")
+    return context.next();
   const raw = (
     Netlify.env.get("ADMIN_PATH") ||
     Netlify.env.get("VITE_ADMIN_PATH") ||
@@ -44,5 +45,11 @@ export default async function adminRoute(request, context) {
 
 export const config = {
   path: "/*",
-  excludedPath: ["/index.html", "/assets/*", "/projects/*", "/fonts/*", "/.netlify/*"],
+  excludedPath: [
+    "/index.html",
+    "/assets/*",
+    "/projects/*",
+    "/fonts/*",
+    "/.netlify/*",
+  ],
 };

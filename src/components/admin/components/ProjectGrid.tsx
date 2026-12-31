@@ -1,4 +1,5 @@
 import { Code2, Pencil, Trash2 } from "lucide-react";
+import { LoadingImage } from "@/components/common/LoadingImage";
 import type { Project } from "@/lib/types";
 import type { AdminFilter } from "@/lib/types/admin";
 
@@ -23,20 +24,33 @@ export function ProjectGrid({
     <>
       <div className="admin-toolbar">
         <div className="filters" role="group" aria-label="Filtrar proyectos">
-          {(["all", "business", "personal"] as const).map(tab => (
-            <button key={tab} aria-pressed={filter === tab} onClick={() => onFilterChange(tab)}>
-              {tab === "all" ? `Todos (${totalCount})` : tab === "business" ? "Laborales" : "Personales"}
+          {(["all", "business", "personal"] as const).map((tab) => (
+            <button
+              key={tab}
+              aria-pressed={filter === tab}
+              onClick={() => onFilterChange(tab)}
+            >
+              {tab === "all"
+                ? `Todos (${totalCount})`
+                : tab === "business"
+                  ? "Laborales"
+                  : "Personales"}
             </button>
           ))}
         </div>
       </div>
 
       <div className="admin-grid">
-        {projects.map(project => (
+        {projects.map((project) => (
           <article key={project.id} className="admin-card">
             <div className="admin-card-media">
               {project.image ? (
-                <img src={project.image} alt={project.title} loading="lazy" />
+                <LoadingImage
+                  key={project.image}
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                />
               ) : (
                 <Code2 size={42} className="admin-muted" />
               )}
@@ -48,12 +62,17 @@ export function ProjectGrid({
                 <time dateTime={project.date}>{project.date}</time>
               </div>
               <h2>{project.title}</h2>
-              <p className="admin-card-desc">{project.description?.es || project.description?.en}</p>
+              <p className="admin-card-desc">
+                {project.description?.es || project.description?.en}
+              </p>
               <div className="admin-card-actions">
                 <button className="case-link" onClick={() => onEdit(project)}>
                   <Pencil size={15} /> Editar
                 </button>
-                <button className="case-link admin-danger" onClick={() => onDelete(project)}>
+                <button
+                  className="case-link admin-danger"
+                  onClick={() => onDelete(project)}
+                >
                   <Trash2 size={15} /> Eliminar
                 </button>
               </div>

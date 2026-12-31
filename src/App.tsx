@@ -1,42 +1,66 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { HeroSection } from "./components/sections/hero/HeroSection";
+import { ExperienceSection } from "./components/sections/experience/ExperienceSection";
 import { ProjectsSection } from "./components/sections/projects/ProjectsSection";
-import { AboutSection } from "./components/sections/AboutSection";
+import { AboutSection } from "./components/sections/about/AboutSection";
 import { LanguageProvider } from "./contexts/LanguageProvider";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 import { useProfile } from "./hooks/useProfile";
+import type { Experience } from "./lib/config/experience";
 
 const AdminPanel = lazy(() => import("./components/admin/AdminPanel"));
 
 function isAdminEntry() {
-  return document.querySelector('meta[name="x-admin"]')?.getAttribute("content") === "1";
+  return (
+    document.querySelector('meta[name="x-admin"]')?.getAttribute("content") ===
+    "1"
+  );
 }
 
 function Portfolio() {
-  const { personalInfo, socialLinks, stats } = useProfile();
+  const profile = useProfile();
+  const [related, setRelated] = useState<Experience | null>(null);
   return (
     <div id="inicio">
       <Header />
       <main id="main" tabIndex={-1}>
-        <HeroSection profile={personalInfo} />
-        <ProjectsSection />
-        <AboutSection experience={personalInfo?.experience || stats?.experience} />
+        <HeroSection
+          profile={profile?.personalInfo}
+          links={profile?.socialLinks}
+        />
+        <ExperienceSection
+          years={profile?.personalInfo.experience}
+          onShowRelated={setRelated}
+        />
+        <ProjectsSection
+          related={related}
+          onClearRelated={() => setRelated(null)}
+        />
+        <AboutSection />
       </main>
-      <Footer profile={personalInfo} links={socialLinks} />
+      <Footer name={profile?.personalInfo.name} />
     </div>
   );
 }
 
 export default function App() {
   const content = isAdminEntry() ? (
-    <Suspense fallback={<div className="wrap catalog-message">Cargando...</div>}>
+    <Suspense
+      fallback={<div className="wrap catalog-message">Cargando...</div>}
+    >
       <AdminPanel />
     </Suspense>
   ) : (
     <Portfolio />
   );
-  return <ErrorBoundary><ThemeProvider><LanguageProvider>{content}</LanguageProvider></ThemeProvider></ErrorBoundary>;
+  return (
+    <ErrorBoundary>
+      <ThemeProvider>
+        <LanguageProvider>{content}</LanguageProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
 }

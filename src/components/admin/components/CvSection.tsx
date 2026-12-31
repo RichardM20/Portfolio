@@ -38,11 +38,17 @@ export function CvSection({ cv, saving, onSave, onError }: CvSectionProps) {
   const [esName, setEsName] = useState("");
   const [enName, setEnName] = useState("");
 
-  const handleFile = async (lang: "es" | "en", e: ChangeEvent<HTMLInputElement>) => {
+  const handleFile = async (
+    lang: "es" | "en",
+    e: ChangeEvent<HTMLInputElement>,
+  ) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+    if (
+      file.type !== "application/pdf" &&
+      !file.name.toLowerCase().endsWith(".pdf")
+    ) {
       onError("Selecciona un archivo PDF.");
       return;
     }
@@ -63,11 +69,17 @@ export function CvSection({ cv, saving, onSave, onError }: CvSectionProps) {
   const submitSingle = async (lang: "es" | "en") => {
     if (lang === "es" && esPending !== undefined) {
       const ok = await onSave({ cv_es: esPending });
-      if (ok) { setEsPending(undefined); setEsName(""); }
+      if (ok) {
+        setEsPending(undefined);
+        setEsName("");
+      }
     }
     if (lang === "en" && enPending !== undefined) {
       const ok = await onSave({ cv: enPending });
-      if (ok) { setEnPending(undefined); setEnName(""); }
+      if (ok) {
+        setEnPending(undefined);
+        setEnName("");
+      }
     }
   };
 
@@ -79,7 +91,10 @@ export function CvSection({ cv, saving, onSave, onError }: CvSectionProps) {
       current: cv.es,
       pending: esPending,
       fileName: esName,
-      setPending: (v: string | undefined) => { setEsPending(v); if (v === undefined) setEsName(""); },
+      setPending: (v: string | undefined) => {
+        setEsPending(v);
+        if (v === undefined) setEsName("");
+      },
     },
     {
       lang: "en" as const,
@@ -88,13 +103,16 @@ export function CvSection({ cv, saving, onSave, onError }: CvSectionProps) {
       current: cv.en,
       pending: enPending,
       fileName: enName,
-      setPending: (v: string | undefined) => { setEnPending(v); if (v === undefined) setEnName(""); },
+      setPending: (v: string | undefined) => {
+        setEnPending(v);
+        if (v === undefined) setEnName("");
+      },
     },
   ];
 
   return (
     <div className="admin-grid">
-      {items.map(item => (
+      {items.map((item) => (
         <article key={item.lang} className="admin-card">
           <div className="admin-card-body">
             <div className="case-meta">
@@ -113,11 +131,21 @@ export function CvSection({ cv, saving, onSave, onError }: CvSectionProps) {
             <div className="admin-upload-row">
               <label className="button secondary">
                 <Upload size={15} /> Subir PDF
-                <input type="file" accept="application/pdf" onChange={e => handleFile(item.lang, e)} hidden />
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  onChange={(e) => handleFile(item.lang, e)}
+                  hidden
+                />
               </label>
               <input
-                value={item.pending !== undefined && !item.pending.startsWith("data:") ? item.pending : ""}
-                onChange={e => item.setPending(e.target.value)}
+                value={
+                  item.pending !== undefined &&
+                  !item.pending.startsWith("data:")
+                    ? item.pending
+                    : ""
+                }
+                onChange={(e) => item.setPending(e.target.value)}
                 placeholder="...o pega URL https://..."
                 className="admin-input"
               />
@@ -125,7 +153,11 @@ export function CvSection({ cv, saving, onSave, onError }: CvSectionProps) {
 
             <div className="admin-card-actions">
               {item.current && item.pending === undefined ? (
-                <button type="button" onClick={() => item.setPending("")} className="case-link admin-danger">
+                <button
+                  type="button"
+                  onClick={() => item.setPending("")}
+                  className="case-link admin-danger"
+                >
                   <Trash2 size={15} /> Usar local
                 </button>
               ) : (

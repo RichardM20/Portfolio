@@ -26,5 +26,7 @@ export async function compressImageToWebp(file: File): Promise<string> {
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
   const webp = canvas.toDataURL("image/webp", WEBP_QUALITY);
-  return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/jpeg", WEBP_QUALITY);
+  return webp.startsWith("data:image/webp")
+    ? webp
+    : canvas.toDataURL("image/jpeg", WEBP_QUALITY);
 }

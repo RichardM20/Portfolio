@@ -4,7 +4,7 @@ import App from "./App.tsx";
 import "./index.css";
 
 const root = ReactDOM.createRoot(
-  document.getElementById("root") as HTMLElement
+  document.getElementById("root") as HTMLElement,
 );
 
 root.render(
@@ -12,5 +12,5 @@ root.render(
     <Suspense fallback={<>Loading...</>}>
       <App />
     </Suspense>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

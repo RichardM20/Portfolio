@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { LanguageContext } from "./LanguageContext";
-import { translations, type Language } from "@/lib/translations";
+import { translations } from "@/lib/translations";
+import type { Language } from "@/lib/types";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() =>
-    localStorage.getItem("language") === "en" ? "en" : "es"
+    localStorage.getItem("language") === "en" ? "en" : "es",
   );
 
   useEffect(() => {
@@ -13,7 +14,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, copy: translations[language] }}>
+    <LanguageContext.Provider
+      value={{ language, setLanguage, copy: translations[language] }}
+    >
       {children}
     </LanguageContext.Provider>
   );

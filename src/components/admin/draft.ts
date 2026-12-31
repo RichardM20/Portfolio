@@ -27,9 +27,12 @@ export function toDraft(project: Project): DraftProject {
     title: project.title,
     date: project.date || new Date().toISOString().slice(0, 10),
     featured: project.featured === true,
-    description: { es: project.description?.es || "", en: project.description?.en || "" },
+    description: {
+      es: project.description?.es || "",
+      en: project.description?.en || "",
+    },
     details: project.details?.length
-      ? project.details.map(d => ({ es: d.es || "", en: d.en || "" }))
+      ? project.details.map((d) => ({ es: d.es || "", en: d.en || "" }))
       : [{ es: "", en: "" }],
     techInput: (project.tech || []).join(", "),
     github: project.github || "",

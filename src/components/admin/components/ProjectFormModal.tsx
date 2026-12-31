@@ -1,45 +1,46 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Check, Plus, Trash2, Upload, X } from "lucide-react";
+import { useModalDialog } from "@/hooks/useModalDialog";
 import { compressImageToWebp } from "@/lib/image";
 import type { DraftProject, ProjectKind } from "@/lib/types/admin";
 
 interface ProjectFormModalProps {
   initial: DraftProject;
   saving: boolean;
+  error: string;
   onClose: () => void;
   onSubmit: (draft: DraftProject) => void;
   onError: (message: string) => void;
 }
 
-export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }: ProjectFormModalProps) {
+export function ProjectFormModal({
+  initial,
+  saving,
+  error,
+  onClose,
+  onSubmit,
+  onError,
+}: ProjectFormModalProps) {
   const [draft, setDraft] = useState<DraftProject>(initial);
   const [processingImg, setProcessingImg] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const node = dialogRef.current;
-    const prevOverflow = document.body.style.overflow;
-    node?.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      node?.close();
-      document.body.style.overflow = prevOverflow;
-    };
-  }, []);
+  const dialog = useModalDialog(onClose);
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       onError("Selecciona un archivo de imagen válido.");
+      e.target.value = "";
       return;
     }
     setProcessingImg(true);
     try {
       const encoded = await compressImageToWebp(file);
-      setDraft(prev => ({ ...prev, image: encoded }));
+      setDraft((prev) => ({ ...prev, image: encoded }));
     } catch (err) {
-      onError(err instanceof Error ? err.message : "Error procesando la imagen.");
+      onError(
+        err instanceof Error ? err.message : "Error procesando la imagen.",
+      );
     } finally {
       setProcessingImg(false);
       e.target.value = "";
@@ -58,21 +59,26 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
 
   return (
     <dialog
-      ref={dialogRef}
+      {...dialog}
       className="case-dialog"
       aria-labelledby="admin-modal-title"
-      onCancel={onClose}
-      onClick={e => { if (e.target === dialogRef.current) onClose(); }}
     >
       <div className="dialog-inner">
         <div className="dialog-top">
           <span>{draft.id ? `Editando #${draft.id}` : "Nuevo proyecto"}</span>
-          <button type="button" className="icon-control" aria-label="Cerrar" onClick={onClose}>
+          <button
+            type="button"
+            className="icon-control"
+            aria-label="Cerrar"
+            onClick={onClose}
+          >
             <X size={18} />
           </button>
         </div>
 
-        <h2 id="admin-modal-title">{draft.id ? draft.title || "Editar proyecto" : "Crear proyecto"}</h2>
+        <h2 id="admin-modal-title">
+          {draft.id ? draft.title || "Editar proyecto" : "Crear proyecto"}
+        </h2>
 
         <form onSubmit={handleSubmit} className="admin-form">
           <div className="admin-form-grid">
@@ -80,7 +86,9 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
               <span>Tipo</span>
               <select
                 value={draft.kind}
-                onChange={e => setDraft({ ...draft, kind: e.target.value as ProjectKind })}
+                onChange={(e) =>
+                  setDraft({ ...draft, kind: e.target.value as ProjectKind })
+                }
                 className="admin-input"
               >
                 <option value="personal">Personal</option>
@@ -93,7 +101,9 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
                 <span>Empresa / Cliente *</span>
                 <input
                   value={draft.company}
-                  onChange={e => setDraft({ ...draft, company: e.target.value })}
+                  onChange={(e) =>
+                    setDraft({ ...draft, company: e.target.value })
+                  }
                   placeholder="Ej: Betterfly"
                   required
                   className="admin-input"
@@ -103,12 +113,23 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
 
             <label className="admin-field">
               <span>Título *</span>
-              <input value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} required className="admin-input" />
+              <input
+                value={draft.title}
+                onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                required
+                className="admin-input"
+              />
             </label>
 
             <label className="admin-field">
               <span>Fecha *</span>
-              <input type="date" value={draft.date} onChange={e => setDraft({ ...draft, date: e.target.value })} required className="admin-input" />
+              <input
+                type="date"
+                value={draft.date}
+                onChange={(e) => setDraft({ ...draft, date: e.target.value })}
+                required
+                className="admin-input"
+              />
             </label>
           </div>
 
@@ -116,7 +137,9 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
             <input
               type="checkbox"
               checked={draft.featured}
-              onChange={e => setDraft({ ...draft, featured: e.target.checked })}
+              onChange={(e) =>
+                setDraft({ ...draft, featured: e.target.checked })
+              }
             />
             <span>Visible en el portafolio público (featured)</span>
           </label>
@@ -127,7 +150,12 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
               <textarea
                 rows={3}
                 value={draft.description.es}
-                onChange={e => setDraft({ ...draft, description: { ...draft.description, es: e.target.value } })}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    description: { ...draft.description, es: e.target.value },
+                  })
+                }
                 className="admin-input"
               />
             </label>
@@ -136,7 +164,12 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
               <textarea
                 rows={3}
                 value={draft.description.en}
-                onChange={e => setDraft({ ...draft, description: { ...draft.description, en: e.target.value } })}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    description: { ...draft.description, en: e.target.value },
+                  })
+                }
                 className="admin-input"
               />
             </label>
@@ -146,29 +179,47 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
             <span>Imagen (optimizada a WebP 960×640)</span>
             <div className="admin-upload-row">
               <label className="button secondary">
-                <Upload size={15} /> {processingImg ? "Optimizando..." : "Subir foto"}
-                <input type="file" accept="image/*" onChange={handleFile} hidden />
+                <Upload size={15} />{" "}
+                {processingImg ? "Optimizando..." : "Subir foto"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFile}
+                  hidden
+                />
               </label>
               <input
                 value={draft.image.startsWith("data:") ? "" : draft.image}
-                onChange={e => setDraft({ ...draft, image: e.target.value })}
+                onChange={(e) => setDraft({ ...draft, image: e.target.value })}
                 placeholder="...o pega una URL https://..."
                 className="admin-input"
               />
               {draft.image && (
-                <button type="button" onClick={() => setDraft({ ...draft, image: "" })} className="case-link admin-danger">
+                <button
+                  type="button"
+                  onClick={() => setDraft({ ...draft, image: "" })}
+                  className="case-link admin-danger"
+                >
                   Quitar
                 </button>
               )}
             </div>
-            {draft.image && <img src={draft.image} alt="Vista previa" className="admin-preview" />}
+            {draft.image && (
+              <img
+                src={draft.image}
+                alt="Vista previa"
+                className="admin-preview"
+              />
+            )}
           </div>
 
           <label className="admin-field">
             <span>Tecnologías (separadas por coma)</span>
             <input
               value={draft.techInput}
-              onChange={e => setDraft({ ...draft, techInput: e.target.value })}
+              onChange={(e) =>
+                setDraft({ ...draft, techInput: e.target.value })
+              }
               placeholder="React, TypeScript, Firebase, Flutter"
               className="admin-input"
             />
@@ -177,11 +228,21 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
           <div className="admin-form-grid">
             <label className="admin-field">
               <span>URL Demo</span>
-              <input value={draft.demo} onChange={e => setDraft({ ...draft, demo: e.target.value })} placeholder="https://..." className="admin-input" />
+              <input
+                value={draft.demo}
+                onChange={(e) => setDraft({ ...draft, demo: e.target.value })}
+                placeholder="https://..."
+                className="admin-input"
+              />
             </label>
             <label className="admin-field">
               <span>URL GitHub</span>
-              <input value={draft.github} onChange={e => setDraft({ ...draft, github: e.target.value })} placeholder="https://github.com/..." className="admin-input" />
+              <input
+                value={draft.github}
+                onChange={(e) => setDraft({ ...draft, github: e.target.value })}
+                placeholder="https://github.com/..."
+                className="admin-input"
+              />
             </label>
           </div>
 
@@ -190,7 +251,12 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
               <span>Detalles / Puntos clave (ES / EN)</span>
               <button
                 type="button"
-                onClick={() => setDraft({ ...draft, details: [...draft.details, { es: "", en: "" }] })}
+                onClick={() =>
+                  setDraft({
+                    ...draft,
+                    details: [...draft.details, { es: "", en: "" }],
+                  })
+                }
                 className="case-link"
               >
                 <Plus size={14} /> Agregar detalle
@@ -200,7 +266,7 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
               <div key={idx} className="admin-detail-row">
                 <input
                   value={item.es}
-                  onChange={e => {
+                  onChange={(e) => {
                     const next = [...draft.details];
                     next[idx] = { ...next[idx], es: e.target.value };
                     setDraft({ ...draft, details: next });
@@ -210,7 +276,7 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
                 />
                 <input
                   value={item.en}
-                  onChange={e => {
+                  onChange={(e) => {
                     const next = [...draft.details];
                     next[idx] = { ...next[idx], en: e.target.value };
                     setDraft({ ...draft, details: next });
@@ -220,7 +286,12 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
                 />
                 <button
                   type="button"
-                  onClick={() => setDraft({ ...draft, details: draft.details.filter((_, i) => i !== idx) })}
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      details: draft.details.filter((_, i) => i !== idx),
+                    })
+                  }
                   className="icon-control admin-danger"
                   aria-label="Eliminar detalle"
                 >
@@ -230,9 +301,25 @@ export function ProjectFormModal({ initial, saving, onClose, onSubmit, onError }
             ))}
           </div>
 
+          {error && (
+            <p className="admin-error" role="alert">
+              {error}
+            </p>
+          )}
+
           <div className="admin-dialog-actions">
-            <button type="button" onClick={onClose} className="button secondary">Cancelar</button>
-            <button type="submit" disabled={saving || processingImg} className="button primary">
+            <button
+              type="button"
+              onClick={onClose}
+              className="button secondary"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              disabled={saving || processingImg}
+              className="button primary"
+            >
               <Check size={16} /> {saving ? "Guardando..." : "Guardar proyecto"}
             </button>
           </div>

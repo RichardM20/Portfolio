@@ -8,7 +8,8 @@ export class UnauthorizedError extends Error {}
 async function request<T>(init?: RequestInit): Promise<T> {
   const res = await fetch(API_URL, { credentials: "same-origin", ...init });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) throw new UnauthorizedError(data.error || "Sesión expirada");
+  if (res.status === 401)
+    throw new UnauthorizedError(data.error || "Sesión expirada");
   if (!res.ok) throw new Error(data.error || "Error de servidor");
   return data as T;
 }
@@ -50,8 +51,11 @@ export function saveAdminProject(draft: DraftProject) {
     date: draft.date,
     featured: draft.featured,
     description: draft.description,
-    details: draft.details.filter(d => d.es.trim() || d.en.trim()),
-    tech: draft.techInput.split(",").map(s => s.trim()).filter(Boolean),
+    details: draft.details.filter((d) => d.es.trim() || d.en.trim()),
+    tech: draft.techInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
     github: draft.github.trim(),
     demo: draft.demo.trim(),
     image: draft.image.trim(),

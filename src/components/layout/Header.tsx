@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Mail, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { contactEmail } from "@/lib/config/personal";
 import { LanguageSelector } from "./LanguageSelector";
 
 export function Header() {
@@ -31,25 +32,68 @@ export function Header() {
   }, [open]);
 
   return (
-    <header ref={header} className="site-header" data-menu-open={open || undefined}>
-      <a href="#main" className="skip-link">{copy.nav.skip}</a>
+    <header ref={header} className="site-header">
+      <a href="#main" className="skip-link">
+        {copy.nav.skip}
+      </a>
       <div className="wrap header-inner">
-        <a className="wordmark" href="#inicio" aria-label={copy.nav.home} onClick={() => setOpen(false)}>
-          rm<span>.</span><span id="portrait-dock" aria-hidden="true"/>
+        <a
+          className="wordmark"
+          href="#inicio"
+          aria-label={copy.nav.home}
+          onClick={() => setOpen(false)}
+        >
+          <span className="wordmark-initials">rm</span>
+          <span className="wordmark-name">Richard Morales</span>
         </a>
-        <nav id="main-nav" className="main-nav" data-open={open} aria-label={copy.nav.menu}>
-          <a href="#proyectos" onClick={() => setOpen(false)}>{copy.nav.projects}</a>
-          <a href="#perfil" onClick={() => setOpen(false)}>{copy.nav.about}</a>
-          <a href="#contacto" onClick={() => setOpen(false)}>{copy.nav.contact}</a>
+        <nav
+          id="main-nav"
+          className="main-nav"
+          data-open={open}
+          aria-label={copy.nav.menu}
+        >
+          <a href="#experiencia" onClick={() => setOpen(false)}>
+            {copy.nav.experience}
+          </a>
+          <a href="#proyectos" onClick={() => setOpen(false)}>
+            {copy.nav.projects}
+          </a>
+          <a href="#perfil" onClick={() => setOpen(false)}>
+            {copy.nav.about}
+          </a>
+          <a
+            className="nav-email"
+            href={`mailto:${contactEmail}`}
+            onClick={() => setOpen(false)}
+          >
+            {copy.contact.email}
+          </a>
         </nav>
         <div className="header-controls">
           <LanguageSelector />
-          <button className="icon-control" onClick={toggleTheme} aria-label={isDark ? copy.nav.light : copy.nav.dark}>
-            {isDark ? <Sun size={17}/> : <Moon size={17}/>}
+          <button
+            className="icon-control"
+            onClick={toggleTheme}
+            aria-label={isDark ? copy.nav.light : copy.nav.dark}
+          >
+            {isDark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-          <button ref={menu} className="icon-control mobile-toggle" aria-label={copy.nav.menu}
-            aria-controls="main-nav" aria-expanded={open} onClick={() => setOpen(value => !value)}>
-            {open ? <X size={19}/> : <Menu size={19}/>}
+          <a
+            className="button primary header-contact"
+            href={`mailto:${contactEmail}`}
+          >
+            <Mail size={17} aria-hidden="true" />
+            {copy.contact.email}
+          </a>
+          <button
+            ref={menu}
+            className="icon-control mobile-toggle"
+            aria-label={copy.nav.menu}
+            aria-controls="main-nav"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>

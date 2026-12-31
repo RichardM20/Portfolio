@@ -3,7 +3,7 @@ import { Eye, EyeOff, Lock } from "lucide-react";
 import { loginAdmin } from "@/services/admin";
 
 interface LoginFormProps {
-  onSuccess: () => void;
+  onSuccess: () => Promise<void>;
 }
 
 export function LoginForm({ onSuccess }: LoginFormProps) {
@@ -20,7 +20,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
     try {
       await loginAdmin(email, password);
       setPassword("");
-      onSuccess();
+      await onSuccess();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Credenciales incorrectas");
     } finally {

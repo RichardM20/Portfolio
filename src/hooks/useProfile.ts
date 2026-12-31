@@ -8,9 +8,13 @@ export function useProfile() {
   useEffect(() => {
     let active = true;
     fetchProfile()
-      .then(data => { if (active) setProfile(data); })
-      .catch(cause => console.error("Error al cargar el perfil:", cause));
-    return () => { active = false; };
+      .then((data) => {
+        if (active) setProfile(data);
+      })
+      .catch((cause) => console.error("Error al cargar el perfil:", cause));
+    return () => {
+      active = false;
+    };
   }, []);
 
   return profile;

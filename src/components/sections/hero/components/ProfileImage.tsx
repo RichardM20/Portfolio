@@ -3,20 +3,36 @@ import { MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import portrait from "@/assets/richard-morales.webp";
 
-export function ProfileImage({ image, name }: { image?: string; name: string }) {
+export function ProfileImage({
+  image,
+  name,
+}: {
+  image?: string;
+  name: string;
+}) {
   const { copy } = useLanguage();
   const [failedImage, setFailedImage] = useState<string>();
   const remote = image && image !== failedImage ? image : undefined;
 
   return (
     <div className="medallion">
-      <span className="medallion-orbit" aria-hidden="true"/>
+      <span className="medallion-orbit" aria-hidden="true" />
       <div className="medallion-bezel">
         <div className="medallion-photo" data-local={!remote || undefined}>
-          <img src={remote || portrait} alt={name} width="288" height="288" decoding="async" onError={() => setFailedImage(image)}/>
+          <img
+            src={remote || portrait}
+            alt={name}
+            width="288"
+            height="288"
+            decoding="async"
+            onError={() => setFailedImage(image)}
+          />
         </div>
       </div>
-      <span className="medallion-location"><MapPin size={14} aria-hidden="true"/>{copy.hero.location}</span>
+      <span className="medallion-location">
+        <MapPin size={14} aria-hidden="true" />
+        {copy.hero.location}
+      </span>
     </div>
   );
 }

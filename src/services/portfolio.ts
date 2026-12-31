@@ -1,6 +1,7 @@
 import type { Profile, Project } from "@/lib/types";
 
-const PROFILE_URL = "https://react-portfolioweb-default-rtdb.firebaseio.com/profile.json";
+const PROFILE_URL =
+  "https://react-portfolioweb-default-rtdb.firebaseio.com/profile.json";
 const CATALOG_URL = "/.netlify/functions/project-catalog";
 
 export async function fetchProjects(): Promise<Project[]> {

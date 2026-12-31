@@ -13,7 +13,10 @@ import { useProfile } from "./hooks/useProfile";
 const AdminPanel = lazy(() => import("./components/admin/AdminPanel"));
 
 function isAdminEntry() {
-  return document.querySelector('meta[name="x-admin"]')?.getAttribute("content") === "1";
+  return (
+    document.querySelector('meta[name="x-admin"]')?.getAttribute("content") ===
+    "1"
+  );
 }
 
 function Portfolio() {
@@ -22,7 +25,10 @@ function Portfolio() {
     <div id="inicio">
       <Header />
       <main id="main" tabIndex={-1}>
-        <HeroSection profile={profile?.personalInfo} links={profile?.socialLinks} />
+        <HeroSection
+          profile={profile?.personalInfo}
+          links={profile?.socialLinks}
+        />
         <ExperienceSection years={profile?.personalInfo.experience} />
         <ProjectsSection />
         <AboutSection />
@@ -34,11 +40,19 @@ function Portfolio() {
 
 export default function App() {
   const content = isAdminEntry() ? (
-    <Suspense fallback={<div className="wrap catalog-message">Cargando...</div>}>
+    <Suspense
+      fallback={<div className="wrap catalog-message">Cargando...</div>}
+    >
       <AdminPanel />
     </Suspense>
   ) : (
     <Portfolio />
   );
-  return <ErrorBoundary><ThemeProvider><LanguageProvider>{content}</LanguageProvider></ThemeProvider></ErrorBoundary>;
+  return (
+    <ErrorBoundary>
+      <ThemeProvider>
+        <LanguageProvider>{content}</LanguageProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
 }

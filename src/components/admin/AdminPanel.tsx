@@ -16,11 +16,17 @@ export default function AdminPanel() {
     meta.name = "robots";
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
-    return () => { meta.remove(); };
+    return () => {
+      meta.remove();
+    };
   }, []);
 
   if (admin.authState === "checking") {
-    return <div className="admin-center"><p className="admin-muted">Verificando sesión...</p></div>;
+    return (
+      <div className="admin-center">
+        <p className="admin-muted">Verificando sesión...</p>
+      </div>
+    );
   }
   if (admin.authState === "guest") {
     return <LoginForm onSuccess={admin.syncProjects} />;
@@ -31,7 +37,12 @@ export default function AdminPanel() {
       <header className="site-header">
         <div className="wrap admin-header-inner">
           <div className="admin-brand">
-            <a href="/" className="icon-control" aria-label="Volver al portafolio" title="Volver al portafolio">
+            <a
+              href="/"
+              className="icon-control"
+              aria-label="Volver al portafolio"
+              title="Volver al portafolio"
+            >
               <ArrowLeft size={18} />
             </a>
             <div>
@@ -41,7 +52,10 @@ export default function AdminPanel() {
           </div>
           <div className="admin-header-actions">
             {admin.section === "projects" && (
-              <button onClick={() => admin.openDraft(emptyDraft())} className="button primary">
+              <button
+                onClick={() => admin.openDraft(emptyDraft())}
+                className="button primary"
+              >
                 <Plus size={16} /> Nuevo proyecto
               </button>
             )}
@@ -56,16 +70,24 @@ export default function AdminPanel() {
         {admin.status && !admin.draft && (
           <div className={`admin-banner ${admin.status.type}`} role="status">
             <span>{admin.status.text}</span>
-            <button onClick={admin.clearStatus} aria-label="Cerrar aviso"><X size={16} /></button>
+            <button onClick={admin.clearStatus} aria-label="Cerrar aviso">
+              <X size={16} />
+            </button>
           </div>
         )}
 
         <div className="admin-toolbar">
           <div className="filters" role="group" aria-label="Sección">
-            <button aria-pressed={admin.section === "projects"} onClick={() => admin.setSection("projects")}>
+            <button
+              aria-pressed={admin.section === "projects"}
+              onClick={() => admin.setSection("projects")}
+            >
               Proyectos ({admin.projects.length})
             </button>
-            <button aria-pressed={admin.section === "cv"} onClick={() => admin.setSection("cv")}>
+            <button
+              aria-pressed={admin.section === "cv"}
+              onClick={() => admin.setSection("cv")}
+            >
               CV (PDF)
             </button>
           </div>
@@ -77,11 +99,16 @@ export default function AdminPanel() {
             totalCount={admin.projects.length}
             filter={admin.filter}
             onFilterChange={admin.setFilter}
-            onEdit={project => admin.openDraft(toDraft(project))}
+            onEdit={(project) => admin.openDraft(toDraft(project))}
             onDelete={admin.remove}
           />
         ) : (
-          <CvSection cv={admin.cv} saving={admin.saving} onSave={admin.saveCv} onError={admin.showError} />
+          <CvSection
+            cv={admin.cv}
+            saving={admin.saving}
+            onSave={admin.saveCv}
+            onError={admin.showError}
+          />
         )}
       </main>
 

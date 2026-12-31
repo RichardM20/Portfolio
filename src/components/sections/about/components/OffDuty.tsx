@@ -9,7 +9,10 @@ export function OffDuty() {
       <h3>{copy.about.offDuty}</h3>
       <p>{copy.about.hobbies}</p>
       <div className="off-duty-icons" aria-hidden="true">
-        <MotorbikeIcon size={24}/><Gamepad2 size={24}/><Music size={24}/><BookOpen size={24}/>
+        <MotorbikeIcon size={24} />
+        <Gamepad2 size={24} />
+        <Music size={24} />
+        <BookOpen size={24} />
       </div>
     </div>
   );

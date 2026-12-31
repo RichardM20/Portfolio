@@ -11,7 +11,8 @@ const DB_URL = (
   process.env.VITE_FIREBASE_DATABASE_URL ||
   "https://react-portfolioweb-default-rtdb.firebaseio.com"
 ).replace(/\/+$/, "");
-const API_KEY = process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || "";
+const API_KEY =
+  process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || "";
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 
 const TOKEN_COOKIE = "portfolio_admin_token";
@@ -207,11 +208,15 @@ async function authenticate(request) {
 
 function isSameOriginPost(request) {
   const fetchSite = request.headers.get("sec-fetch-site");
-  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") return false;
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none")
+    return false;
   const origin = request.headers.get("origin");
   if (!origin) return true;
   try {
-    const reqHost = request.headers.get("x-forwarded-host") || request.headers.get("host") || new URL(request.url).host;
+    const reqHost =
+      request.headers.get("x-forwarded-host") ||
+      request.headers.get("host") ||
+      new URL(request.url).host;
     return new URL(origin).host === reqHost;
   } catch {
     return false;
@@ -227,7 +232,9 @@ function dbFetch(path, accessToken, { extra = "", headers, ...init } = {}) {
       Authorization: `Bearer ${accessToken}`,
       ...headers,
     },
-    signal: AbortSignal.timeout(init.method === "PUT" || init.method === "PATCH" ? 15000 : 10000),
+    signal: AbortSignal.timeout(
+      init.method === "PUT" || init.method === "PATCH" ? 15000 : 10000,
+    ),
   });
 }
 
@@ -371,11 +378,15 @@ export default async function adminApi(request) {
         return json({ error: "ID inválido" }, 400, auth.cookies);
 
       const method = incomingId ? "PATCH" : "PUT";
-      const writeRes = await dbFetch(`projects/${encodeURIComponent(id)}`, accessToken, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
+      const writeRes = await dbFetch(
+        `projects/${encodeURIComponent(id)}`,
+        accessToken,
+        {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(parsed.data),
+        },
+      );
       if (!writeRes.ok) {
         return json(
           {
@@ -407,7 +418,11 @@ export default async function adminApi(request) {
         body: JSON.stringify(parsed.patch),
       });
       if (!writeRes.ok) {
-        return json({ error: "Firebase rechazó la actualización del CV." }, 502, auth.cookies);
+        return json(
+          { error: "Firebase rechazó la actualización del CV." },
+          502,
+          auth.cookies,
+        );
       }
 
       const cv = await fetchCvSummary(accessToken);
@@ -418,9 +433,13 @@ export default async function adminApi(request) {
       const id = typeof body.id === "string" ? body.id.trim() : "";
       if (!isValidId(id))
         return json({ error: "ID inválido" }, 400, auth.cookies);
-      const delRes = await dbFetch(`projects/${encodeURIComponent(id)}`, accessToken, {
-        method: "DELETE",
-      });
+      const delRes = await dbFetch(
+        `projects/${encodeURIComponent(id)}`,
+        accessToken,
+        {
+          method: "DELETE",
+        },
+      );
       if (!delRes.ok)
         return json(
           { error: "Firebase rechazó la eliminación." },

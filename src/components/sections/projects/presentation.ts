@@ -2,7 +2,9 @@ import type { Project, Language } from "@/lib/types";
 import { translations } from "@/lib/translations";
 
 export function projectTitle(project: Project, language: Language) {
-  return project.title === "Clients portal" ? translations[language].projects.portal : project.title;
+  return project.title === "Clients portal"
+    ? translations[language].projects.portal
+    : project.title;
 }
 
 export function projectSummary(project: Project, language: Language) {
@@ -20,7 +22,11 @@ export function projectHighlights(project: Project) {
 export function projectDate(project: Project, language: Language) {
   const date = new Date(project.date);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(language, { month: "short", year: "numeric", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(language, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 export function externalLink(value?: string) {

@@ -8,22 +8,36 @@ export function useCaseExpansion() {
   const [active, setActive] = useState<number | null>(null);
 
   function change(from: number | null, to: number | null) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduce || !document.startViewTransition) {
       setActive(to);
       return;
     }
-    const card = deck.current?.children[to ?? from ?? 0]?.querySelector<HTMLElement>(".case-card");
+    const card =
+      deck.current?.children[to ?? from ?? 0]?.querySelector<HTMLElement>(
+        ".case-card",
+      );
     const opening = to !== null;
-    if (!opening) card?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-    if (opening) card?.style.setProperty("view-transition-name", transitionName);
+    if (!opening)
+      card?.scrollIntoView({
+        block: "nearest",
+        inline: "nearest",
+        behavior: "instant",
+      });
+    if (opening)
+      card?.style.setProperty("view-transition-name", transitionName);
     const transition = document.startViewTransition(() => {
       if (opening) card?.style.removeProperty("view-transition-name");
       flushSync(() => setActive(to));
-      if (!opening) card?.style.setProperty("view-transition-name", transitionName);
+      if (!opening)
+        card?.style.setProperty("view-transition-name", transitionName);
     });
     transition.ready.catch(() => undefined);
-    transition.finished.finally(() => card?.style.removeProperty("view-transition-name"));
+    transition.finished.finally(() =>
+      card?.style.removeProperty("view-transition-name"),
+    );
   }
 
   return {

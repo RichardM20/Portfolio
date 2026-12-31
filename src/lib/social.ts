@@ -6,6 +6,8 @@ export function socialItems(links?: SocialLinks) {
   return [
     { label: "GitHub", href: links?.github || githubUrl, Icon: Github },
     { label: "LinkedIn", href: links?.linkedin || linkedinUrl, Icon: Linkedin },
-    ...(links?.whatsapp ? [{ label: "WhatsApp", href: links.whatsapp, Icon: MessageCircle }] : []),
+    ...(links?.whatsapp
+      ? [{ label: "WhatsApp", href: links.whatsapp, Icon: MessageCircle }]
+      : []),
   ];
 }

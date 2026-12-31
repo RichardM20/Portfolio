@@ -8,7 +8,9 @@ interface LanguageContextType {
   copy: typeof translations.es;
 }
 
-export const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+export const LanguageContext = createContext<LanguageContextType | undefined>(
+  undefined,
+);
 
 export function useLanguage() {
   const context = useContext(LanguageContext);

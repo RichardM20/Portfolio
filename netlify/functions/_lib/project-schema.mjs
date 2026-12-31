@@ -1,5 +1,10 @@
 export function isValidId(id) {
-  return typeof id === "string" && id.length > 0 && id.length <= 64 && !/[.#$[\]/\p{Cc}]/u.test(id);
+  return (
+    typeof id === "string" &&
+    id.length > 0 &&
+    id.length <= 64 &&
+    !/[.#$[\]/\p{Cc}]/u.test(id)
+  );
 }
 
 export function localized(value) {
@@ -15,14 +20,26 @@ export function sanitizeExternalUrl(value) {
   if (!trimmed) return "";
   try {
     const parsed = new URL(trimmed);
-    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : null;
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? parsed.href
+      : null;
   } catch {
     return null;
   }
 }
 
-export function normalizeProjectRow(id, row, resolveImage = (_id, img) => (typeof img === "string" ? img : "")) {
-  if (!row || typeof row !== "object" || typeof row.title !== "string" || !row.title.trim()) return null;
+export function normalizeProjectRow(
+  id,
+  row,
+  resolveImage = (_id, img) => (typeof img === "string" ? img : ""),
+) {
+  if (
+    !row ||
+    typeof row !== "object" ||
+    typeof row.title !== "string" ||
+    !row.title.trim()
+  )
+    return null;
   return {
     id,
     title: row.title,
@@ -30,8 +47,12 @@ export function normalizeProjectRow(id, row, resolveImage = (_id, img) => (typeo
     date: typeof row.date === "string" ? row.date : "",
     featured: row.featured === true,
     description: localized(row.description),
-    details: Array.isArray(row.details) ? row.details.filter(Boolean).map(localized) : [],
-    tech: Array.isArray(row.tech) ? row.tech.filter(item => typeof item === "string") : [],
+    details: Array.isArray(row.details)
+      ? row.details.filter(Boolean).map(localized)
+      : [],
+    tech: Array.isArray(row.tech)
+      ? row.tech.filter((item) => typeof item === "string")
+      : [],
     github: typeof row.github === "string" ? row.github : "",
     demo: typeof row.demo === "string" ? row.demo : "",
     image: resolveImage(id, row.image),
@@ -57,17 +78,25 @@ export function sanitizeProjectInput(raw) {
   }
 
   const github = sanitizeExternalUrl(raw.github);
-  if (github === null) return { error: "URL de GitHub inválida (usa http:// o https://)." };
+  if (github === null)
+    return { error: "URL de GitHub inválida (usa http:// o https://)." };
 
   const demo = sanitizeExternalUrl(raw.demo);
-  if (demo === null) return { error: "URL de Demo inválida (usa http:// o https://)." };
+  if (demo === null)
+    return { error: "URL de Demo inválida (usa http:// o https://)." };
 
   const tech = Array.isArray(raw.tech)
-    ? [...new Set(raw.tech.map(item => (typeof item === "string" ? item.trim() : "")).filter(Boolean))]
+    ? [
+        ...new Set(
+          raw.tech
+            .map((item) => (typeof item === "string" ? item.trim() : ""))
+            .filter(Boolean),
+        ),
+      ]
     : [];
 
   const details = Array.isArray(raw.details)
-    ? raw.details.map(localized).filter(item => item.es || item.en)
+    ? raw.details.map(localized).filter((item) => item.es || item.en)
     : [];
 
   const base = {
@@ -87,7 +116,12 @@ export function sanitizeProjectInput(raw) {
   }
 
   const image = typeof raw.image === "string" ? raw.image.trim() : "";
-  if (image && !/^(https?:\/\/|\/assets\/|\/projects\/|data:image\/(?:webp|png|jpe?g|gif);base64,)/i.test(image)) {
+  if (
+    image &&
+    !/^(https?:\/\/|\/assets\/|\/projects\/|data:image\/(?:webp|png|jpe?g|gif);base64,)/i.test(
+      image,
+    )
+  ) {
     return { error: "Formato de imagen inválido." };
   }
 
@@ -101,9 +135,13 @@ export function sanitizeCvValue(raw) {
   if (!trimmed) return { value: "" };
   if (/^https?:\/\//i.test(trimmed)) {
     const url = sanitizeExternalUrl(trimmed);
-    return url ? { value: url } : { error: "URL de CV inválida (usa http:// o https://)." };
+    return url
+      ? { value: url }
+      : { error: "URL de CV inválida (usa http:// o https://)." };
   }
-  const match = /^data:application\/pdf;base64,([A-Za-z0-9+/=\s]+)$/i.exec(trimmed);
+  const match = /^data:application\/pdf;base64,([A-Za-z0-9+/=\s]+)$/i.exec(
+    trimmed,
+  );
   const payload = match?.[1]?.replace(/\s+/g, "");
   if (payload && payload.startsWith("JVBER")) {
     return { value: `data:application/pdf;base64,${payload}` };
@@ -112,13 +150,15 @@ export function sanitizeCvValue(raw) {
 }
 
 export function sanitizeCvPatch(raw) {
-  if (!raw || typeof raw !== "object") return { error: "Datos de CV inválidos." };
+  if (!raw || typeof raw !== "object")
+    return { error: "Datos de CV inválidos." };
   const patch = {};
   for (const key of ["cv_es", "cv"]) {
     const result = sanitizeCvValue(raw[key]);
     if (result.error) return { error: result.error };
     if (!result.skip) patch[key] = result.value;
   }
-  if (Object.keys(patch).length === 0) return { error: "No hay cambios para guardar." };
+  if (Object.keys(patch).length === 0)
+    return { error: "No hay cambios para guardar." };
   return { patch };
 }

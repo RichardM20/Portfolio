@@ -1,4 +1,9 @@
-import { useLayoutEffect, useRef, type MouseEvent, type SyntheticEvent } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type MouseEvent,
+  type SyntheticEvent,
+} from "react";
 
 export function useModalDialog(onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);

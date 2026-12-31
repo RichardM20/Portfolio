@@ -1,25 +1,25 @@
 export interface PersonalInfo {
-  name?: string
-  experience?: number
-  profileImage?: string
-  cvUrl?: string
-  cvEnUrl?: string
+  name?: string;
+  experience?: number;
+  profileImage?: string;
+  cvUrl?: string;
+  cvEnUrl?: string;
 }
 
 export interface SocialLinks {
-  linkedin?: string
-  github?: string
-  whatsapp?: string
+  linkedin?: string;
+  github?: string;
+  whatsapp?: string;
 }
 
 export interface Profile {
-  personalInfo: PersonalInfo
-  socialLinks: SocialLinks
+  personalInfo: PersonalInfo;
+  socialLinks: SocialLinks;
 }
 
 export interface ProjectDescription {
-  es: string
-  en: string
+  es: string;
+  en: string;
 }
 
 export interface Project {
@@ -36,4 +36,4 @@ export interface Project {
   details: ProjectDescription[];
 }
 
-export type Language = "es" | "en"
+export type Language = "es" | "en";

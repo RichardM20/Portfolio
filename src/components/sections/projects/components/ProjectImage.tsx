@@ -1,19 +1,23 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Code2 } from "lucide-react";
+import { LoadingImage } from "@/components/common/LoadingImage";
 
 export function ProjectImage({ src, alt }: { src?: string; alt: string }) {
   const [portrait, setPortrait] = useState(false);
-  if (!src) return <Code2 size={48} aria-hidden="true" />;
+  const [failed, setFailed] = useState(false);
+  const measure = useCallback((image: HTMLImageElement) => {
+    setPortrait(image.naturalHeight > image.naturalWidth);
+  }, []);
+
+  if (!src || failed) return <Code2 size={48} aria-hidden="true" />;
   return (
-    <img
+    <LoadingImage
       src={src}
       alt={alt}
       loading="lazy"
-      decoding="async"
       data-portrait={portrait || undefined}
-      onLoad={({ currentTarget }) =>
-        setPortrait(currentTarget.naturalHeight > currentTarget.naturalWidth)
-      }
+      onReady={measure}
+      onError={() => setFailed(true)}
     />
   );
 }

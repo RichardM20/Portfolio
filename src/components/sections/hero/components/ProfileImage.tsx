@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { LoadingImage } from "@/components/common/LoadingImage";
 import portrait from "@/assets/richard-morales.webp";
 
 export function ProfileImage({
@@ -19,12 +20,11 @@ export function ProfileImage({
       <span className="medallion-orbit" aria-hidden="true" />
       <div className="medallion-bezel">
         <div className="medallion-photo" data-local={!remote || undefined}>
-          <img
+          <LoadingImage
             src={remote || portrait}
             alt={name}
             width="288"
             height="288"
-            decoding="async"
             onError={() => setFailedImage(image)}
           />
         </div>

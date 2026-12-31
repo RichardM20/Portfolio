@@ -7,6 +7,7 @@ React, TypeScript y Vite, publicado en Netlify.
 - `npm run dev`: servidor local con las funciones de Netlify montadas
 - `npm run build`: comprobación de tipos y compilación
 - `npm run lint`: ESLint
+- `npm run format`: da formato a todo el proyecto con Prettier
 - `npm test`: pruebas de las funciones
 
 ## Estructura

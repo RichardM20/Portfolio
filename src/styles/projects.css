@@ -49,6 +49,7 @@
     border-color 0.22s ease;
 }
 .case-visual {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
@@ -67,7 +68,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.3s var(--ease);
 }
 .case-copy {
   flex: 1;
@@ -251,6 +251,7 @@
   box-shadow: var(--shadow-sm);
 }
 .detail-banner {
+  position: relative;
   display: grid;
   place-items: center;
   height: clamp(12rem, 40vw, 16rem);

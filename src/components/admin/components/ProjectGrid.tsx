@@ -1,4 +1,5 @@
 import { Code2, Pencil, Trash2 } from "lucide-react";
+import { LoadingImage } from "@/components/common/LoadingImage";
 import type { Project } from "@/lib/types";
 import type { AdminFilter } from "@/lib/types/admin";
 
@@ -44,7 +45,12 @@ export function ProjectGrid({
           <article key={project.id} className="admin-card">
             <div className="admin-card-media">
               {project.image ? (
-                <img src={project.image} alt={project.title} loading="lazy" />
+                <LoadingImage
+                  key={project.image}
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                />
               ) : (
                 <Code2 size={42} className="admin-muted" />
               )}

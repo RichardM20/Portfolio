@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
@@ -9,6 +9,7 @@ import { AboutSection } from "./components/sections/about/AboutSection";
 import { LanguageProvider } from "./contexts/LanguageProvider";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 import { useProfile } from "./hooks/useProfile";
+import type { Experience } from "./lib/config/experience";
 
 const AdminPanel = lazy(() => import("./components/admin/AdminPanel"));
 
@@ -21,6 +22,7 @@ function isAdminEntry() {
 
 function Portfolio() {
   const profile = useProfile();
+  const [related, setRelated] = useState<Experience | null>(null);
   return (
     <div id="inicio">
       <Header />
@@ -29,8 +31,14 @@ function Portfolio() {
           profile={profile?.personalInfo}
           links={profile?.socialLinks}
         />
-        <ExperienceSection years={profile?.personalInfo.experience} />
-        <ProjectsSection />
+        <ExperienceSection
+          years={profile?.personalInfo.experience}
+          onShowRelated={setRelated}
+        />
+        <ProjectsSection
+          related={related}
+          onClearRelated={() => setRelated(null)}
+        />
         <AboutSection />
       </main>
       <Footer name={profile?.personalInfo.name} />

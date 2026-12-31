@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  ArrowDown,
   ChevronDown,
   CheckCircle2,
   Code2,
@@ -7,12 +8,20 @@ import {
   Smartphone,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { experiences } from "@/lib/config/experience";
+import { experiences, type Experience } from "@/lib/config/experience";
 
 const icons = { web: Code2, mobile: Smartphone, fullstack: Layers };
 const initialSteps = 4;
 
-export function ExperienceSection({ years }: { years?: number }) {
+interface ExperienceSectionProps {
+  years?: number;
+  onShowRelated: (experience: Experience) => void;
+}
+
+export function ExperienceSection({
+  years,
+  onShowRelated,
+}: ExperienceSectionProps) {
   const { copy, language } = useLanguage();
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false);
@@ -103,6 +112,14 @@ export function ExperienceSection({ years }: { years?: number }) {
                       <li key={tech}>{tech}</li>
                     ))}
                   </ul>
+                  <a
+                    className="case-link experience-related"
+                    href="#proyectos"
+                    onClick={() => onShowRelated(step)}
+                  >
+                    {copy.experience.related}
+                    <ArrowDown size={16} aria-hidden="true" />
+                  </a>
                 </div>
               </li>
             );

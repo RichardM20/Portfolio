@@ -14,6 +14,7 @@ interface ProjectCardProps {
   project: Project;
   index: number;
   offset: number;
+  related?: boolean;
   onOpen: () => void;
 }
 
@@ -21,6 +22,7 @@ export function ProjectCard({
   project,
   index,
   offset,
+  related,
   onOpen,
 }: ProjectCardProps) {
   const { copy, language } = useLanguage();
@@ -28,6 +30,7 @@ export function ProjectCard({
   return (
     <li
       className="case-slot"
+      data-related={related || undefined}
       style={{ "--index": index, "--offset": offset } as CSSProperties}
     >
       <article className="case-card">

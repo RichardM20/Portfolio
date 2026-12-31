@@ -231,3 +231,13 @@
     display: none;
   }
 }
+
+.experience-related {
+  width: fit-content;
+}
+.experience-related svg {
+  transition: transform 0.18s var(--ease);
+}
+.experience-related:hover svg {
+  transform: translateY(2px);
+}

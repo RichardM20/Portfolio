@@ -11,6 +11,7 @@
 }
 .case-deck {
   --card: min(18rem, 78vw);
+  --step: 1.5rem;
   display: flex;
   margin-inline: calc(var(--gutter) * -1);
   padding: 2rem var(--gutter);
@@ -46,7 +47,42 @@
   transition:
     transform 0.45s var(--ease-enter),
     box-shadow 0.3s ease,
-    border-color 0.22s ease;
+    border-color 0.22s ease,
+    filter 0.3s ease;
+}
+.case-deck[data-highlight]
+  .case-slot:not([data-related], :hover, :has(:focus-visible))
+  .case-card {
+  filter: grayscale(0.9);
+}
+.case-slot[data-related] .case-card {
+  border-color: var(--action);
+  box-shadow:
+    0 0 0 2px var(--action),
+    var(--shadow-lg);
+}
+.case-slot[data-related] h3 button {
+  color: var(--action);
+}
+.related-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-block: 1.25rem 0.5rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border-radius: 100px;
+  background: var(--action-soft);
+  color: var(--action);
+  font-size: 0.875rem;
+  animation: arrive 0.32s var(--ease-enter);
+}
+.related-note .icon-control {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-width: 0;
+  min-height: 0;
 }
 .case-visual {
   position: relative;
@@ -173,9 +209,18 @@
       rotate(calc(var(--offset) * 0.9deg));
     transform-origin: 50% 100%;
   }
+  .case-slot[data-related] {
+    z-index: 1;
+    flex-shrink: 0.2;
+    max-width: var(--card);
+    animation-play-state: paused;
+  }
+  .case-slot[data-related] .case-card {
+    transform: translateY(-1.5rem) scale(1.03);
+  }
   .case-slot:hover,
   .case-slot:has(:focus-visible) {
-    z-index: 1;
+    z-index: 2;
     flex-shrink: 0;
     max-width: var(--card);
     animation-play-state: paused;
@@ -184,6 +229,9 @@
   .case-slot:has(:focus-visible) .case-card {
     transform: translateY(-1.5rem) scale(1.03);
     border-color: var(--action);
+  }
+  .case-slot:not([data-related]):hover .case-card,
+  .case-slot:not([data-related]):has(:focus-visible) .case-card {
     box-shadow: var(--shadow-lg);
   }
   .case-slot:hover .case-visual img {

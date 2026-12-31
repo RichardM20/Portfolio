@@ -11,12 +11,14 @@ export interface Experience extends Record<Language, ExperienceText> {
   company: string;
   kind: "web" | "mobile" | "fullstack";
   tech: string[];
+  projectIds: string[];
   current?: boolean;
 }
 
 export const experiences: Experience[] = [
   {
     id: "betterfly-2026",
+    projectIds: ["16", "1"],
     company: "Betterfly",
     kind: "web",
     tech: ["React", "TypeScript", "Statsig", "GTM"],
@@ -44,6 +46,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "pepiln-2025",
+    projectIds: ["0"],
     company: "Pepiln",
     kind: "fullstack",
     tech: [
@@ -73,6 +76,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "betterfly-2024-react",
+    projectIds: ["1"],
     company: "Betterfly",
     kind: "web",
     tech: ["React", "TypeScript", "Jest", "React Testing Library"],
@@ -93,6 +97,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "betterfly-2024-flutter",
+    projectIds: ["2"],
     company: "Betterfly",
     kind: "mobile",
     tech: ["Flutter", "Atomic Design", "flutter_test", "Mockito"],
@@ -113,6 +118,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "goodcommerce-2022",
+    projectIds: ["4"],
     company: "GoodCommerce (Freelance)",
     kind: "mobile",
     tech: ["Flutter", "GetX", "GraphQL", "Firebase Auth", "Sentry"],
@@ -135,6 +141,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "betterfly-2023",
+    projectIds: ["3"],
     company: "Betterfly",
     kind: "mobile",
     tech: ["Clean Architecture", "BLoC", "GoRouter", "Landbot"],
@@ -155,6 +162,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "at-design-2021",
+    projectIds: ["5"],
     company: "A&T Design",
     kind: "mobile",
     tech: ["Flutter", "Firebase"],

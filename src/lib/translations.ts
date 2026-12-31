@@ -26,6 +26,8 @@ export const translations = {
       title: "Proyectos",
       business: "Profesionales",
       personal: "Personales",
+      related: "Relacionados con",
+      clearRelated: "Quitar resaltado",
       case: "Ver más",
       demo: "Visitar sitio",
       code: "Ver código",
@@ -49,6 +51,7 @@ export const translations = {
       years: "años de experiencia",
       more: "Ver más",
       less: "Ver menos",
+      related: "Ver proyectos relacionados",
     },
     about: {
       title: "Sobre mí",
@@ -90,6 +93,8 @@ export const translations = {
       title: "Projects",
       business: "Professional",
       personal: "Personal",
+      related: "Related to",
+      clearRelated: "Clear highlight",
       case: "See more",
       demo: "Visit site",
       code: "View code",
@@ -113,6 +118,7 @@ export const translations = {
       years: "years of experience",
       more: "See more",
       less: "See less",
+      related: "See related projects",
     },
     about: {
       title: "About me",

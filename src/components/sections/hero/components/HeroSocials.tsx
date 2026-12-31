@@ -1,4 +1,4 @@
-import { Mail, Package } from "lucide-react";
+import { Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactEmail } from "@/lib/config/personal";
 import { socialItems } from "@/lib/social";
@@ -6,12 +6,8 @@ import type { SocialLinks } from "@/lib/types";
 
 export function HeroSocials({ links }: { links?: SocialLinks }) {
   const { copy } = useLanguage();
-  const [github, linkedin, ...others] = socialItems(links).map(item => ({ ...item, external: true }));
   const items = [
-    github,
-    linkedin,
-    { label: "pub.dev", href: "#opensource", Icon: Package, external: false },
-    ...others,
+    ...socialItems(links).map(item => ({ ...item, external: true })),
     { label: copy.contact.email, href: `mailto:${contactEmail}`, Icon: Mail, external: false },
   ];
   return (

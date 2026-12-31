@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { experiences } from "@/lib/config/experience";
 
 const icons = { web: Code2, mobile: Smartphone, fullstack: Layers };
-const initialSteps = 3;
+const initialSteps = 4;
 
 export function ExperienceSection({ years }: { years?: number }) {
   const { copy, language } = useLanguage();

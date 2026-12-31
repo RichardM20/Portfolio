@@ -4,7 +4,7 @@
 
 El portafolio de Richard Morales utiliza React, TypeScript y Vite. El rediseño se trabajó en la rama local `v3-design`. Netlify usa `npm run build` y publica el directorio `dist`. La vista local de esta sesión se levantó en `http://127.0.0.1:5174/`.
 
-La portada presenta la especialidad en Flutter y full stack, seguida de accesos a proyectos, CV y correo. La sección de proyectos abre en los profesionales y permite cambiar a los personales. Ambos filtros consultan el catálogo existente de Firebase. Cada caso reúne la contribución, las tecnologías y los enlaces disponibles. Las secciones siguientes cubren el perfil, las herramientas y el contacto.
+La portada presenta la especialidad en Flutter y full stack, seguida de accesos a proyectos, CV y correo. La sección de proyectos abre en los profesionales y permite cambiar a los personales. Ambos filtros consultan el catálogo existente de Firebase. Cada caso reúne la contribución, las tecnologías y los enlaces disponibles. La sección siguiente cubre el perfil y las herramientas.
 
 La interfaz usa Instrument Sans variable alojada en el repositorio. El tema claro combina gris hielo, azul pizarra y cian profundo. El oscuro combina azul noche y cian suave. El retrato conserva la fotografía del perfil y emplea un recorte SVG. En móvil empieza junto al nombre, se convierte en un círculo al bajar y permanece junto al logo hasta volver a la portada. Con movimiento reducido cambia directamente entre ambas formas. En escritorio conserva su composición amplia. El encabezado tiene controles translúcidos y se eliminó el indicador de progreso.
 
@@ -46,6 +46,6 @@ El retrato es un círculo con las redes debajo. Se retiraron la silueta animada,
 
 La experiencia por pasos usa los textos del CV publicado en Firebase, copiados en `src/lib/config/experience.ts`; al cambiar el CV hay que actualizar ese archivo.
 
-Los paquetes de pub.dev están en `src/lib/config/packages.ts`, con las descripciones del catálogo de proyectos. El formulario de contacto de Stitch quedó fuera porque no enviaba nada.
+La sección de pub.dev y el bloque de contacto del pie se retiraron. Los paquetes siguen en los proyectos personales y el correo está en el encabezado, el menú móvil y la portada. El formulario de contacto de Stitch quedó fuera porque no enviaba nada.
 
 El perfil se obtiene en una sola consulta y tolera campos ausentes.

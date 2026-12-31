@@ -1,5 +1,4 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { OpenSource } from "./components/OpenSource";
 import { OffDuty } from "./components/OffDuty";
 import { SkillsList } from "./components/SkillsList";
 
@@ -16,7 +15,6 @@ export function AboutSection() {
         </div>
         <SkillsList />
       </div>
-      <div className="wrap"><OpenSource /></div>
     </section>
   );
 }

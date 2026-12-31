@@ -43,8 +43,7 @@ export function Header() {
           <a href="#experiencia" onClick={() => setOpen(false)}>{copy.nav.experience}</a>
           <a href="#proyectos" onClick={() => setOpen(false)}>{copy.nav.projects}</a>
           <a href="#perfil" onClick={() => setOpen(false)}>{copy.nav.about}</a>
-          <a href="#opensource" onClick={() => setOpen(false)}>pub.dev</a>
-          <a href="#contacto" onClick={() => setOpen(false)}>{copy.nav.contact}</a>
+          <a className="nav-email" href={`mailto:${contactEmail}`} onClick={() => setOpen(false)}>{copy.contact.email}</a>
         </nav>
         <div className="header-controls">
           <LanguageSelector />

@@ -27,7 +27,7 @@ function Portfolio() {
         <ProjectsSection />
         <AboutSection />
       </main>
-      <Footer name={profile?.personalInfo.name} links={profile?.socialLinks} />
+      <Footer name={profile?.personalInfo.name} />
     </div>
   );
 }

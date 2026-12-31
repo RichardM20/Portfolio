@@ -32,3 +32,12 @@
 @media (max-width: 480px) {
   .wordmark-name { display: none; }
 }
+
+.site-footer { border-top: 1px solid var(--line); }
+.colophon { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding-block: 1.25rem; color: var(--secondary-ink); font-size: .875rem; }
+.colophon a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; transition: color .18s var(--ease); font-family: var(--font-label); font-size: .75rem; }
+.colophon a:hover { color: var(--action); }
+
+@media (min-width: 1024px) {
+  .nav-email { display: none; }
+}

@@ -139,7 +139,6 @@
   align-content: start;
   gap: 1rem;
   padding: clamp(1.25rem, 3vw, 2rem);
-  animation: arrive 0.32s var(--ease-enter);
 }
 .experience-detail[hidden] {
   display: none;
@@ -240,4 +239,39 @@
 }
 .experience-related:hover svg {
   transform: translateY(2px);
+}
+
+.experience-step::before {
+  transform: scaleY(var(--reveal, 1));
+  transform-origin: top;
+}
+.experience-steps > li::before {
+  transform-origin: top;
+  transition: transform 0.4s var(--ease);
+}
+.experience-steps > li:has(> [data-moving])::before {
+  transform: scaleY(0);
+}
+
+.experience-detail [data-reveal="part"] {
+  animation: part-enter 0.55s calc(var(--order, 0) * 0.07s) var(--ease-enter)
+    backwards;
+}
+.experience-detail [data-reveal="part"][data-moving] {
+  translate: calc((1 - var(--reveal)) * 2rem) 0;
+}
+.experience-detail > h3 {
+  --order: 1;
+}
+.experience-detail > .tags {
+  --order: 6;
+}
+.experience-detail > .experience-related {
+  --order: 7;
+}
+@keyframes part-enter {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
 }

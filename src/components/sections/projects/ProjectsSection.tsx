@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProjects } from "@/hooks/useProjects";
 import type { Experience } from "@/lib/config/experience";
+import { reveal } from "@/lib/reveal";
 import { ProjectCard } from "./components/ProjectCard";
 import { ProjectDetail } from "./components/ProjectDetail";
 import { useCaseExpansion } from "./components/useCaseExpansion";
@@ -95,7 +96,7 @@ export function ProjectsSection({
       aria-labelledby="projects-title"
     >
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" ref={reveal} data-reveal>
           <h2 id="projects-title" className="section-title">
             {copy.projects.title}
             <span>.</span>
@@ -131,41 +132,43 @@ export function ProjectsSection({
             </button>
           </p>
         )}
-        {projects.length > 0 ? (
-          <ul
-            className="case-deck"
-            key={filter}
-            ref={deck}
-            data-few={projects.length < 4 || undefined}
-            data-highlight={!!related || undefined}
-          >
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                related={related?.projectIds.includes(project.id)}
-                offset={index - (projects.length - 1) / 2}
-                onOpen={() => open(index)}
-              />
-            ))}
-          </ul>
-        ) : (
-          <div className="catalog-message" role="status">
-            {error ? (
-              <>
-                {copy.projects.error}{" "}
-                <button className="case-link" onClick={loadProjects}>
-                  {copy.projects.retry}
-                </button>
-              </>
-            ) : isLoading ? (
-              copy.projects.loading
-            ) : (
-              copy.projects.empty
-            )}
-          </div>
-        )}
+        <div ref={reveal} data-reveal="deck">
+          {projects.length > 0 ? (
+            <ul
+              className="case-deck"
+              key={filter}
+              ref={deck}
+              data-few={projects.length < 4 || undefined}
+              data-highlight={!!related || undefined}
+            >
+              {projects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  related={related?.projectIds.includes(project.id)}
+                  offset={index - (projects.length - 1) / 2}
+                  onOpen={() => open(index)}
+                />
+              ))}
+            </ul>
+          ) : (
+            <div className="catalog-message" role="status">
+              {error ? (
+                <>
+                  {copy.projects.error}{" "}
+                  <button className="case-link" onClick={loadProjects}>
+                    {copy.projects.retry}
+                  </button>
+                </>
+              ) : isLoading ? (
+                copy.projects.loading
+              ) : (
+                copy.projects.empty
+              )}
+            </div>
+          )}
+        </div>
       </div>
       {active !== null && projects[active] && (
         <ProjectDetail

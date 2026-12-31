@@ -1,6 +1,7 @@
 import { ArrowDown, Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { mainSkills } from "@/lib/config/skills";
+import { reveal } from "@/lib/reveal";
 import type { PersonalInfo, SocialLinks } from "@/lib/types";
 import cvEnglish from "@/assets/cv-en.pdf";
 import cvSpanish from "@/assets/cv-es.pdf";
@@ -26,21 +27,27 @@ export function HeroSection({
     <section className="hero" aria-labelledby="hero-name">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow hero-role">{copy.hero.role}</p>
-          <h1 id="hero-name">
+          <p className="eyebrow hero-role" ref={reveal} data-reveal="exit">
+            {copy.hero.role}
+          </p>
+          <h1 id="hero-name" ref={reveal} data-reveal="exit">
             {first}
             <br />
             {rest.join(" ")}
             <span>.</span>
           </h1>
-          <p className="hero-focus">{copy.hero.focus}</p>
-          <p className="hero-description">{copy.hero.description}</p>
-          <ul className="tags">
+          <p className="hero-focus" ref={reveal} data-reveal="exit">
+            {copy.hero.focus}
+          </p>
+          <p className="hero-description" ref={reveal} data-reveal="exit">
+            {copy.hero.description}
+          </p>
+          <ul className="tags" ref={reveal} data-reveal="exit">
             {mainSkills.map((skill) => (
               <li key={skill}>{skill}</li>
             ))}
           </ul>
-          <div className="actions">
+          <div className="actions" ref={reveal} data-reveal="exit">
             <a className="button primary" href="#proyectos">
               {copy.hero.projects}
               <ArrowDown size={18} aria-hidden="true" />
@@ -55,7 +62,7 @@ export function HeroSection({
             </a>
           </div>
         </div>
-        <div className="hero-visual">
+        <div className="hero-visual" ref={reveal} data-reveal="exit">
           <ProfileImage name={name} image={profile?.profileImage} />
           <HeroSocials links={links} />
         </div>

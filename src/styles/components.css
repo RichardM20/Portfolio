@@ -302,3 +302,12 @@
     transform: translateX(100%);
   }
 }
+
+[data-reveal][data-moving] {
+  opacity: var(--reveal);
+  translate: 0 calc((1 - var(--reveal)) * 3.5rem);
+}
+[data-moving]:focus-visible,
+[data-moving]:has(:focus-visible) {
+  opacity: 1 !important;
+}

@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { reveal } from "@/lib/reveal";
 import { OffDuty } from "./components/OffDuty";
 import { SkillsList } from "./components/SkillsList";
 
@@ -12,11 +13,13 @@ export function AboutSection() {
     >
       <div className="wrap about-grid">
         <div className="about-copy">
-          <p className="eyebrow">{copy.about.title}</p>
-          <h2 className="section-title" id="about-title">
-            {copy.about.lead}
-          </h2>
-          <p className="body-text">{copy.about.bio}</p>
+          <div className="about-intro" ref={reveal} data-reveal>
+            <p className="eyebrow">{copy.about.title}</p>
+            <h2 className="section-title" id="about-title">
+              {copy.about.lead}
+            </h2>
+            <p className="body-text">{copy.about.bio}</p>
+          </div>
           <OffDuty />
         </div>
         <SkillsList />

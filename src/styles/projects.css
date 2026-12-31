@@ -31,7 +31,7 @@
   display: flex;
 }
 .case-slot + .case-slot {
-  margin-left: -1rem;
+  margin-left: calc(-1rem - (1 - var(--reveal, 1)) * (var(--card) - 2rem));
 }
 .case-card {
   position: relative;
@@ -199,6 +199,10 @@
   }
   .case-slot + .case-slot {
     margin-left: 0;
+  }
+  [data-moving] .case-slot:not(:last-child) {
+    max-width: calc(1.25rem + var(--reveal) * (var(--card) * 0.72 - 1.25rem));
+    transition: none;
   }
   .case-slot:last-child {
     flex-shrink: 0;

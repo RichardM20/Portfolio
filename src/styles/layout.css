@@ -16,6 +16,12 @@
   z-index: 30;
   border-bottom: 1px solid var(--line);
   background: var(--page);
+  animation: header-enter 0.6s var(--ease-enter) backwards;
+}
+@keyframes header-enter {
+  from {
+    translate: 0 -100%;
+  }
 }
 .header-inner {
   min-height: 4.5rem;

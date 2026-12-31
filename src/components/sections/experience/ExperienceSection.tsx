@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   ArrowDown,
   ChevronDown,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { experiences, type Experience } from "@/lib/config/experience";
+import { reveal } from "@/lib/reveal";
 
 const icons = { web: Code2, mobile: Smartphone, fullstack: Layers };
 const initialSteps = 4;
@@ -39,7 +40,7 @@ export function ExperienceSection({
       aria-labelledby="experience-title"
     >
       <div className="wrap">
-        <div className="experience-head">
+        <div className="experience-head" ref={reveal} data-reveal>
           <div>
             {!!years && (
               <p className="experience-years">
@@ -75,6 +76,8 @@ export function ExperienceSection({
               <li key={step.id}>
                 <button
                   className="experience-step"
+                  ref={reveal}
+                  data-reveal
                   aria-expanded={selected}
                   aria-controls={`experience-${step.id}`}
                   onClick={() => setActive(index)}
@@ -91,29 +94,40 @@ export function ExperienceSection({
                 <div
                   id={`experience-${step.id}`}
                   className="experience-detail panel"
+                  ref={reveal}
+                  data-reveal
                   hidden={!selected}
                   style={{ gridRow: `1 / span ${steps.length + 1}` }}
                 >
-                  <div className="case-meta">
+                  <div className="case-meta" ref={reveal} data-reveal="part">
                     <span>{step.company}</span>
                     <time>{text.period}</time>
                   </div>
-                  <h3>{text.role}</h3>
+                  <h3 ref={reveal} data-reveal="part">
+                    {text.role}
+                  </h3>
                   <ul className="experience-highlights">
-                    {text.highlights.map((item) => (
-                      <li key={item}>
+                    {text.highlights.map((item, order) => (
+                      <li
+                        key={item}
+                        ref={reveal}
+                        data-reveal="part"
+                        style={{ "--order": order + 2 } as CSSProperties}
+                      >
                         <CheckCircle2 size={18} aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <ul className="tags">
+                  <ul className="tags" ref={reveal} data-reveal="part">
                     {step.tech.map((tech) => (
                       <li key={tech}>{tech}</li>
                     ))}
                   </ul>
                   <a
                     className="case-link experience-related"
+                    ref={reveal}
+                    data-reveal="part"
                     href="#proyectos"
                     onClick={() => onShowRelated(step)}
                   >

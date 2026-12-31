@@ -12,7 +12,25 @@
   justify-items: start;
   gap: 1rem;
   min-width: 0;
-  animation: arrive 0.5s var(--ease-enter) both;
+}
+.hero-copy > * {
+  animation: hero-enter 0.9s calc(var(--order, 0) * 0.12s) var(--ease-enter)
+    backwards;
+}
+.hero-copy > :nth-child(2) {
+  --order: 1;
+}
+.hero-copy > :nth-child(3) {
+  --order: 2;
+}
+.hero-copy > :nth-child(4) {
+  --order: 3;
+}
+.hero-copy > :nth-child(5) {
+  --order: 4;
+}
+.hero-copy > :nth-child(6) {
+  --order: 5;
 }
 .hero-role {
   display: inline-flex;
@@ -56,7 +74,51 @@
 .hero-visual {
   display: grid;
   justify-items: center;
-  animation: arrive 0.5s 0.16s var(--ease-enter) both;
+}
+.medallion {
+  animation: medallion-enter 0.9s 0.15s var(--ease-enter) backwards;
+}
+.hero-socials li {
+  animation: social-enter 0.5s calc(0.55s + var(--order, 0) * 0.08s)
+    var(--ease-enter) backwards;
+}
+.hero-socials li:nth-child(2) {
+  --order: 1;
+}
+.hero-socials li:nth-child(3) {
+  --order: 2;
+}
+.hero-socials li:nth-child(4) {
+  --order: 3;
+}
+
+@keyframes medallion-enter {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+}
+@keyframes social-enter {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+}
+.hero-copy > [data-moving] {
+  translate: calc((var(--reveal) - 1) * min(5rem, 5vw)) 0;
+}
+.hero-visual[data-moving] {
+  translate: 0 calc((1 - var(--reveal)) * 5rem);
+  scale: calc(0.7 + var(--reveal) * 0.3);
+}
+.medallion-orbit {
+  rotate: calc((1 - var(--reveal, 1)) * 200deg);
 }
 
 .medallion {

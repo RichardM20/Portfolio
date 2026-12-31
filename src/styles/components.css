@@ -3,7 +3,7 @@
 .section-soft { background: var(--soft); }
 .eyebrow { font-family: var(--font-label); font-size: .8125rem; line-height: 1.4; letter-spacing: .02em; text-transform: uppercase; color: var(--action); }
 .section-title { font-family: var(--font-display); font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem); font-weight: 600; line-height: 1.22; letter-spacing: -.014em; text-wrap: balance; }
-.section-title > span { color: var(--dot); }
+.section-title > span { color: var(--action); }
 .body-text { line-height: 1.6; color: var(--secondary-ink); text-wrap: pretty; }
 .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 

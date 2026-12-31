@@ -18,7 +18,7 @@ export const translations = {
     },
     experience: { title: "Experiencia", years: "años de experiencia", more: "Ver más", less: "Ver menos" },
     openSource: { title: "Open source en pub.dev", copy: "Copiar", copied: "Copiado" },
-    about: { title: "Sobre mí", lead: "Trabajo entre el desarrollo móvil y la web.", bio: "Soy desarrollador de software en Colombia. He creado aplicaciones de comercio electrónico, portales de clientes y herramientas de gestión empresarial. Me interesan las interfaces reutilizables y las pruebas que permiten mantenerlas a medida que crecen.", stack: "Herramientas de trabajo", mobile: "Móvil", web: "Web", backend: "Backend y datos", tools: "Diseño y entrega" },
+    about: { title: "Sobre mí", lead: "Trabajo entre el desarrollo móvil y la web.", bio: "Soy desarrollador de software en Colombia. He creado aplicaciones de comercio electrónico, portales de clientes y herramientas de gestión empresarial. Me interesan las interfaces reutilizables y las pruebas que permiten mantenerlas a medida que crecen.", offDuty: "Fuera del código", hobbies: "Me gusta viajar en mi moto, jugar videojuegos, tocar música y, de vez en cuando, leer un libro.", stack: "Herramientas de trabajo", mobile: "Móvil", web: "Web", backend: "Backend y datos", tools: "Diseño y entrega" },
     contact: { lead: "¿Tienes una oportunidad en desarrollo móvil o web?", email: "Enviar correo", back: "Volver al inicio" },
   },
   en: {
@@ -38,7 +38,7 @@ export const translations = {
     },
     experience: { title: "Experience", years: "years of experience", more: "See more", less: "See less" },
     openSource: { title: "Open source on pub.dev", copy: "Copy", copied: "Copied" },
-    about: { title: "About me", lead: "I work across mobile and web development.", bio: "I’m a software developer based in Colombia. I’ve built e-commerce apps, client portals and business management tools. I enjoy building reusable interfaces and writing the tests that keep them dependable as they grow.", stack: "Tools I work with", mobile: "Mobile", web: "Web", backend: "Backend & data", tools: "Design & delivery" },
+    about: { title: "About me", lead: "I work across mobile and web development.", bio: "I’m a software developer based in Colombia. I’ve built e-commerce apps, client portals and business management tools. I enjoy building reusable interfaces and writing the tests that keep them dependable as they grow.", offDuty: "Away from the code", hobbies: "I like travelling on my motorcycle, playing video games, making music and, every now and then, reading a book.", stack: "Tools I work with", mobile: "Mobile", web: "Web", backend: "Backend & data", tools: "Design & delivery" },
     contact: { lead: "Have a mobile or web development opportunity?", email: "Send an email", back: "Back to top" },
   },
 } satisfies Record<Language, unknown>;

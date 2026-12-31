@@ -1,5 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { OpenSource } from "./components/OpenSource";
+import { OffDuty } from "./components/OffDuty";
 import { SkillsList } from "./components/SkillsList";
 
 export function AboutSection() {
@@ -11,6 +12,7 @@ export function AboutSection() {
           <p className="eyebrow">{copy.about.title}</p>
           <h2 className="section-title" id="about-title">{copy.about.lead}</h2>
           <p className="body-text">{copy.about.bio}</p>
+          <OffDuty />
         </div>
         <SkillsList />
       </div>

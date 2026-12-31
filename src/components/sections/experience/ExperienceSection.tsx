@@ -29,7 +29,7 @@ export function ExperienceSection({ years }: { years?: number }) {
             {expanded ? copy.experience.less : copy.experience.more}<ChevronDown size={18} aria-hidden="true"/>
           </button>
         </div>
-        <ol id="experience-steps" className="experience-steps" style={{ gridTemplateRows: `repeat(${steps.length}, auto) 1fr` }}>
+        <ol id="experience-steps" className="experience-steps" data-more={!expanded || undefined} style={{ gridTemplateRows: `repeat(${steps.length}, auto) 1fr` }}>
           {steps.map((step, index) => {
             const Icon = icons[step.kind];
             const text = step[language];
@@ -37,7 +37,8 @@ export function ExperienceSection({ years }: { years?: number }) {
             return (
               <li key={step.id}>
                 <button className="experience-step" aria-expanded={selected} aria-controls={`experience-${step.id}`} onClick={() => setActive(index)}>
-                  <span className="experience-dot"><Icon size={18} aria-hidden="true"/></span>
+                  <time className="experience-period">{text.period}</time>
+                  <span className="experience-dot" data-current={step.current}><Icon size={18} aria-hidden="true"/></span>
                   <span className="experience-label"><small>{step.company}</small><strong>{text.role}</strong></span>
                 </button>
                 <div id={`experience-${step.id}`} className="experience-detail panel" hidden={!selected} style={{ gridRow: `1 / span ${steps.length + 1}` }}>

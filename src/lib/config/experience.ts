@@ -11,11 +11,12 @@ export interface Experience extends Record<Language, ExperienceText> {
   company: string;
   kind: "web" | "mobile" | "fullstack";
   tech: string[];
+  current?: boolean;
 }
 
 export const experiences: Experience[] = [
   {
-    id: "betterfly-2026", company: "Betterfly", kind: "web", tech: ["React", "TypeScript", "Statsig", "GTM"],
+    id: "betterfly-2026", company: "Betterfly", kind: "web", tech: ["React", "TypeScript", "Statsig", "GTM"], current: true,
     es: {
       role: "Desarrollador Front-End", period: "Jun 2026 – Actualidad",
       highlights: [

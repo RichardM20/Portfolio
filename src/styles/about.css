@@ -1,6 +1,10 @@
 .about-grid { display: grid; gap: 2.5rem; align-items: start; }
 .about-copy { display: grid; gap: 1rem; }
 .about-copy .eyebrow { margin-bottom: -.5rem; }
+.off-duty { display: grid; gap: .5rem; margin-top: 1rem; padding: 1.5rem; }
+.off-duty-icons { display: flex; gap: .625rem; margin-bottom: .5rem; }
+.off-duty-icons span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--action-soft); color: var(--action); }
+.off-duty h3 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.45; }
 .skills-title { margin-bottom: 1rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
 .skill-steps { position: relative; display: grid; gap: 1rem; list-style: none; }
 .skill-step { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem; }
@@ -10,6 +14,8 @@
 
 @media (min-width: 1024px) {
   .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .about-copy { align-self: stretch; align-content: start; grid-template-rows: auto auto auto 1fr; }
+  .off-duty { align-self: end; }
 }
 
 .open-source { margin-top: 3rem; }

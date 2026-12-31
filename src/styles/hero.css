@@ -1,10 +1,10 @@
 .hero { overflow: hidden; }
 .hero-grid { display: grid; gap: 3rem; align-items: center; padding-block: 3rem 4rem; }
 .hero-copy { display: grid; justify-items: start; gap: 1rem; min-width: 0; animation: arrive .5s var(--ease-enter) both; }
-.hero-role { display: inline-flex; align-items: center; gap: .5rem; color: var(--dot); }
+.hero-role { display: inline-flex; align-items: center; gap: .5rem; }
 .hero-role::before { content: ""; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; }
 .hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 1.6rem + 3.8vw, 3.75rem); font-weight: 700; line-height: 1.13; letter-spacing: -.02em; }
-.hero h1 span { color: var(--dot); }
+.hero h1 span { color: var(--action); }
 .hero-focus { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.33; letter-spacing: -.01em; }
 .hero-description { max-width: 34rem; font-size: 1.125rem; line-height: 1.75rem; color: var(--secondary-ink); text-wrap: pretty; }
 .hero .actions { margin-top: .5rem; }
